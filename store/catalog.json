@@ -383,6 +383,20 @@
       "icon": "calendar",
       "category": "Life",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "english-words",
+      "name": "English Words",
+      "nameJa": "英単語カード",
+      "description": "Flashcards for 72 English words in daily life, travel, and work/video decks. Flip each card, mark what you know, and review the words you have not mastered yet. Progress is saved on the device.",
+      "descriptionJa": "日常・旅行・仕事／動画の3種類、72語の英単語カードです。意味と例文を確かめて「覚えた／まだ」で仕分けでき、まだ覚えていない単語を優先して復習できます。進み具合は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/english-words.html.b64",
+      "encoding": "base64",
+      "icon": "notes",
+      "category": "Study",
+      "addedAt": "2026-12-20"
     }
   ]
 }
