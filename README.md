@@ -1,11 +1,36 @@
-# Smart Display Launcher v1.8
+# Smart Display Launcher v1.9
 
 低スペックAndroidタブレットをスマートディスプレイにする、キオスク型ホームアプリです。
 他のアプリは開けない前提で、このアプリ内の機能だけを横スクロールで切り替えます。
 
-- パッケージ: `com.sakai.smartdisplay` / versionCode 9 / versionName 1.8
+- パッケージ: `com.sakai.smartdisplay` / versionCode 10 / versionName 1.9
 - 対応: Android 7.0（API 24）以上。横向きタブレット前提、縦向きでも使えます
 - 本体は素のJava＋QR読み取り用ZXing core 3.5.3（Apache License 2.0）。PC側コンパニオンは `PCController.exe`（Go＋WebView2、ソースは `pc-controller/`）
+
+## v1.9の変更点
+
+- **ストアに「SoundCloud」を追加しました（マイナーアプリ）。** SoundCloud公式の
+  Widget埋め込み（`w.soundcloud.com/player`＋Widget API）で、曲・プレイリスト・
+  アーティストページを実際に再生できます。アカウント・ログイン不要です。
+  URL貼り付け再生、すぐに聴けるプリセット（Chillhop Music／lofigirl／NCS／
+  Monstercat／SoundCloud公式）、再生／一時停止／次／前、シーク、音量、
+  お気に入りと最近再生したものの保存に対応します。画面を閉じると再生は止まります。
+- **SoundCloudの検索はAPI設定で有効化できます。** モジュール内の
+  API SETTINGS に自分の **Client ID** を入力すると、公式API
+  （`api.soundcloud.com`）で曲／プレイリストを検索してタップ再生できます。
+  Client IDは端末内（モジュール専用ストレージ）にだけ保存され、カタログや
+  GitHubには入りません。**Client Secretは入力しないでください**（サーバー側で
+  秘密に保持するためのもので、端末内アプリに置くと漏れます。検索には
+  Client IDだけで十分です）。取得手順: SoundCloudのアカウントで
+  developers.soundcloud.com にアクセスし、アプリ登録をしてClient IDを
+  発行してください。登録の可否・条件はSoundCloud側の案内に従ってください
+  （時期によって新規登録が制限されている場合があります）。取得できない場合でも
+  URL貼り付け・プリセット・お気に入りでの再生はそのまま使えます。
+- 本体のWebView許可リストに、**soundcloudモジュール限定**で公式プレイヤーの
+  iframe（`w.soundcloud.com`、サブフレームのみ）と検索API
+  （`api.soundcloud.com`）を追加しました。他のモジュールやメインフレームの
+  外部遷移は従来どおりブロックされます。非公式API（他人のclient_id流用等）は
+  使っていません。
 
 ## v1.8の変更点
 
@@ -300,6 +325,10 @@ Openでアプリ内の全画面（Nativeヘッダー＋戻るボタン付き）�
 
 - 取得はhttpsのみ。サイズ上限4MB。HTMLとして検証できないものは保存しません。
 - モジュール内の外部リンクは開きません（httpsの画像等の読み込みは許可）。
+  例外は `soundcloud` モジュールだけです。公式プレイヤーのiframe
+  （`w.soundcloud.com`、サブフレームのみ）と検索API（`api.soundcloud.com`）を
+  許可リストで通します。メインフレームが外部へ遷移することはありませんし、
+  他のモジュールにはこの例外は適用されません。
 - JSブリッジは最小限です: `SmartDisplay.getTheme()`（"light"/"dark"）、
   `SmartDisplay.storageGet(key)` / `storageSet(key, value)`（モジュール専用ストレージ）、
   `SmartDisplay.getThemeColor()`（テーマカラーのJSON）、
@@ -324,6 +353,8 @@ Openでアプリ内の全画面（Nativeヘッダー＋戻るボタン付き）�
 | World Clock 世界時計 | `worldclock` | 8都市の現在時刻と東京との時差 |
 | WRC Countdown | `wrc-countdown` | WRC次のイベントまでのカウントダウン（自動切替、ホームウィジェット対応） |
 | PC Controller | `pc-controller` | PCのStream Deck・音量（マスター／マイク／アプリ別）・Discord操作（ホームウィジェット対応、PCController.exeとQR接続が必要） |
+| Unit Converter 単位変換 | `unit-converter` | 長さ・重さ・温度・速度・容量・面積の変換 |
+| SoundCloud | `soundcloud` | SoundCloud公式プレイヤーで曲・プレイリスト再生。URL貼り付け・プリセット・お気に入り。Client ID設定で検索も可能（本体v1.9以降） |
 
 旧バージョンのアドオンAPK（電卓・世界時計の別アプリ）が端末に入っていても害はありません。
 不要なら端末の設定 → アプリ から削除してください。

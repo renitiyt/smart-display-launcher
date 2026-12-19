@@ -1,7 +1,7 @@
 {
-  "versionCode": 9,
-  "versionName": "1.8",
+  "versionCode": 10,
+  "versionName": "1.9",
   "apkUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/SmartDisplay.apk.b64",
   "encoding": "base64",
-  "notes": "v1.8: 壁紙「SKY 空」を追加（実際の太陽・月の位置と月齢を描画、昼/夕焼け/星空が自動で切り替わり、文字色も追従）。テーマカラー選択（Amber/Sakura/Mint/Ocean/Violet/Mono、PC同期対応）。ストアに検索・NEW新着・ジャンル別タブを追加。WRC CountdownのアイコンがWRCロゴになりました（モジュール更新で反映）。"
+  "notes": "v1.9: ストアにSoundCloudを追加（公式プレイヤー埋め込みで曲・プレイリスト再生、URL貼り付け・プリセット・お気に入り、Client ID設定で検索も可能）。本体はsoundcloudモジュール限定で公式プレイヤーiframeと検索APIを許可するWebView許可リストを追加しました。"
 }
