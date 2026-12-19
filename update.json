@@ -1,7 +1,1 @@
-{
-  "versionCode": 12,
-  "versionName": "1.11",
-  "apkUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/SmartDisplay.apk.b64",
-  "encoding": "base64",
-  "notes": "v1.11: SKY背景の上の文字を時間帯（太陽の高度）に合わせて読みやすくしました。WRC CountdownにF1カレンダーを追加し「WRC / F1 Calendar」になりました（放送風アニメーションで切替、2027年全24戦、ストアでモジュール更新）。PC Controller（PC版 v1.1）にアップデート確認・自動更新を追加しました（v1.0からの移行だけ手動でEXE置き換えが必要です）。"
-}
+{"apkUrl":"https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/SmartDisplay.apk.b64","encoding":"base64","notes":"v1.12: SKY背景の文字はスクリムと影をやめて文字色だけで読みやすくしました。ダークモードが効かない不具合を修正（Light/Dark/Scheduleが壁紙によらず優先）。ホームウィジェットがWRCとF1を1分ごとに切り替えます（設定でOFF可、F1はFormula1/Northwellフォント）。WRC / F1 Calendarモジュールv1.3で国名にNorthwellを適用（ストアで更新）。PC Controller（PC版v1.2）は音量変更の不具合対策と診断表示を追加。v1.1からの移行だけ手動でEXE置き換えが必要です。","versionCode":13,"versionName":"1.12"}
