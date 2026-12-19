@@ -1,7 +1,7 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0",
+  "versionCode": 2,
+  "versionName": "1.1",
   "apkUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/SmartDisplay.apk.b64",
   "encoding": "base64",
-  "notes": "Smart Display Launcher v1.0"
+  "notes": "v1.1: ロック画面スキップ、自動スリープ/自動点灯、ライト/ダーク時刻切替、天気アイコンと時間ごと表示の修正、WRCCleanRoman、時計をホーム化（スタンバイ削除）、ホームウィジェット"
 }
