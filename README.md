@@ -1,11 +1,43 @@
-# Smart Display Launcher v1.9
+# Smart Display Launcher v1.10
 
 低スペックAndroidタブレットをスマートディスプレイにする、キオスク型ホームアプリです。
 他のアプリは開けない前提で、このアプリ内の機能だけを横スクロールで切り替えます。
 
-- パッケージ: `com.sakai.smartdisplay` / versionCode 10 / versionName 1.9
+- パッケージ: `com.sakai.smartdisplay` / versionCode 11 / versionName 1.10
 - 対応: Android 7.0（API 24）以上。横向きタブレット前提、縦向きでも使えます
 - 本体は素のJava＋QR読み取り用ZXing core 3.5.3（Apache License 2.0）。PC側コンパニオンは `PCController.exe`（Go＋WebView2、ソースは `pc-controller/`）
+
+## v1.10の変更点
+
+- **ストアに「Jamendo」を追加しました（マイナーアプリ）。** Jamendo API v3.0で
+  クリエイティブ・コモンズ音楽を検索・再生できます。人気・新着・ジャンル別・
+  キーワード／アーティスト名／タグ検索、再生／一時停止／次／前、シーク、音量、
+  シャッフル、リピート、お気に入りに対応します。設定できるのはClient ID、音質
+  （mp32／mp31／ogg／flac）、検索件数、並び順、既定ジャンルで、保存されます。
+  Client IDは必須です（devportal.jamendo.comで無料登録。モジュール内の
+  API SETTINGSに手順があります。Client Secretは入力しません）。Client IDは端末内
+  （モジュール専用ストレージ）にだけ保存されます。曲はストリーム再生のみで、
+  ダウンロード・キャッシュ／オフライン保存はしません。お気に入りは曲IDと
+  メタデータだけを保存し、再生時にその都度取得します。各曲のライセンスを表示します。
+  本体のWebView許可リストに、**jamendoモジュール限定**で `api.jamendo.com` と
+  音声／画像配信ドメイン（`*.jamendo.com`）を追加しました。他のモジュールからは
+  遮断されます。
+- **SoundCloudにQRスキャン再生を追加しました（API設定なしで使えます）。**
+  SoundCloudモジュールの「SCAN QR QRをスキャン」で、SoundCloudリンクのQRコード
+  （曲・プレイリスト・アーティスト、`on.soundcloud.com`短縮含む）をタブレットの
+  カメラで読み取ると、そのまま再生します。読み込んだ曲は「QR SONGS QRで追加した曲」
+  に自動保存され（タイトル／サムネはoEmbedで取得、重複は統合、削除可能）、
+  アプリを閉じて開き直しても一覧からタップで再生できます。SoundCloud以外のQRは
+  理由を表示して再生しません。本体JSブリッジに `SmartDisplay.scanQr()` を追加し、
+  QRスキャンを許可するのはsoundcloudモジュールだけです（そのモジュールが画面に
+  表示されているときのみ。結果は `smartdisplay-qr` イベントで返ります）。
+  SoundCloudモジュールは v1.1（versionCode 2）になりました。
+- **【訂正】SoundCloud検索の案内を直しました。** v1.9では「Client IDを設定すると
+  検索できる」と案内していましたが誤りでした。現行仕様ではClient ID／Secretの
+  発行にArtist Pro（有料）加入が必須で、検索にはID＋Secretで取得するOAuth
+  トークンが必要です。Client IDだけでは検索できません。OAuth方式の検索実装は
+  入れておらず、**検索は現在使えません**（画面内にも理由を表示します）。
+  プリセット・URL貼り付け・QRスキャン・お気に入りでの再生はAPI設定なしで使えます。
 
 ## v1.9の変更点
 
@@ -15,7 +47,7 @@
   URL貼り付け再生、すぐに聴けるプリセット（Chillhop Music／lofigirl／NCS／
   Monstercat／SoundCloud公式）、再生／一時停止／次／前、シーク、音量、
   お気に入りと最近再生したものの保存に対応します。画面を閉じると再生は止まります。
-- **SoundCloudの検索はAPI設定で有効化できます。** モジュール内の
+- **【v1.10で訂正】SoundCloudの検索はAPI設定で有効化できます。**（この案内は誤りでした。上のv1.10の訂正を参照してください） モジュール内の
   API SETTINGS に自分の **Client ID** を入力すると、公式API
   （`api.soundcloud.com`）で曲／プレイリストを検索してタップ再生できます。
   Client IDは端末内（モジュール専用ストレージ）にだけ保存され、カタログや
@@ -325,16 +357,19 @@ Openでアプリ内の全画面（Nativeヘッダー＋戻るボタン付き）�
 
 - 取得はhttpsのみ。サイズ上限4MB。HTMLとして検証できないものは保存しません。
 - モジュール内の外部リンクは開きません（httpsの画像等の読み込みは許可）。
-  例外は `soundcloud` モジュールだけです。公式プレイヤーのiframe
-  （`w.soundcloud.com`、サブフレームのみ）と検索API（`api.soundcloud.com`）を
-  許可リストで通します。メインフレームが外部へ遷移することはありませんし、
-  他のモジュールにはこの例外は適用されません。
+  例外は `soundcloud` モジュール（公式プレイヤーのiframe
+  `w.soundcloud.com`、サブフレームのみ）と `jamendo` モジュール
+  （`api.jamendo.com` と音声／画像配信の `*.jamendo.com`）だけです。
+  Client IDを使うAPIホストはそのモジュール専用で、他のモジュールからは
+  遮断されます。メインフレームが外部へ遷移することはありません。
 - JSブリッジは最小限です: `SmartDisplay.getTheme()`（"light"/"dark"）、
   `SmartDisplay.storageGet(key)` / `storageSet(key, value)`（モジュール専用ストレージ）、
   `SmartDisplay.getThemeColor()`（テーマカラーのJSON）、
   `SmartDisplay.close()`。それ以外の端末機能には触れません。
   テーマカラーはCSS変数 `--sd-accent` / `--sd-glow` としても注入されます。
-  例外として `pc-controller` モジュールにだけ `SmartDisplay.pcConnection()`
+  例外として `soundcloud` モジュールにだけ `SmartDisplay.scanQr()`
+  （QRスキャナ起動。表示中のときのみ、結果は `smartdisplay-qr` イベント）と、
+  `pc-controller` モジュールにだけ `SmartDisplay.pcConnection()`
   （接続先ホスト／ポート／トークンのJSON文字列、未設定なら空文字）が渡ります。
   他のモジュールには渡りません。pc-controllerモジュールだけ、LAN内PCへのHTTP接続のため
   WebViewの混在コンテンツが許可されます。
@@ -354,7 +389,8 @@ Openでアプリ内の全画面（Nativeヘッダー＋戻るボタン付き）�
 | WRC Countdown | `wrc-countdown` | WRC次のイベントまでのカウントダウン（自動切替、ホームウィジェット対応） |
 | PC Controller | `pc-controller` | PCのStream Deck・音量（マスター／マイク／アプリ別）・Discord操作（ホームウィジェット対応、PCController.exeとQR接続が必要） |
 | Unit Converter 単位変換 | `unit-converter` | 長さ・重さ・温度・速度・容量・面積の変換 |
-| SoundCloud | `soundcloud` | SoundCloud公式プレイヤーで曲・プレイリスト再生。URL貼り付け・プリセット・お気に入り。Client ID設定で検索も可能（本体v1.9以降） |
+| SoundCloud | `soundcloud` | SoundCloud公式プレイヤーで曲・プレイリスト再生。URL貼り付け・プリセット・お気に入り・リンクQRスキャン再生（保存可）。検索は現在不可（Artist Pro＋OAuthが必要、本体v1.10以降でQR対応） |
+| Jamendo | `jamendo` | JamendoのCC音楽を検索・再生。人気・新着・ジャンル・音質/並び順設定・お気に入り。無料Client ID設定が必要（本体v1.10以降） |
 
 旧バージョンのアドオンAPK（電卓・世界時計の別アプリ）が端末に入っていても害はありません。
 不要なら端末の設定 → アプリ から削除してください。

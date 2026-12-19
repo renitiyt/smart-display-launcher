@@ -1,7 +1,7 @@
 {
-  "versionCode": 10,
-  "versionName": "1.9",
+  "versionCode": 11,
+  "versionName": "1.10",
   "apkUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/SmartDisplay.apk.b64",
   "encoding": "base64",
-  "notes": "v1.9: ストアにSoundCloudを追加（公式プレイヤー埋め込みで曲・プレイリスト再生、URL貼り付け・プリセット・お気に入り、Client ID設定で検索も可能）。本体はsoundcloudモジュール限定で公式プレイヤーiframeと検索APIを許可するWebView許可リストを追加しました。"
+  "notes": "v1.10: ストアにJamendoを追加（CC音楽の検索・再生、無料Client ID設定、音質/並び順設定）。SoundCloudにリンクQRコードのスキャン再生を追加（API設定不要、読み込んだ曲は保存して後からも再生可）。SoundCloud検索の案内を訂正（Artist Pro＋OAuthが必要なため検索は現在使えません）。"
 }
