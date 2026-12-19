@@ -1,7 +1,7 @@
 {
-  "versionCode": 11,
-  "versionName": "1.10",
+  "versionCode": 12,
+  "versionName": "1.11",
   "apkUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/SmartDisplay.apk.b64",
   "encoding": "base64",
-  "notes": "v1.10: ストアにJamendoを追加（CC音楽の検索・再生、無料Client ID設定、音質/並び順設定）。SoundCloudにリンクQRコードのスキャン再生を追加（API設定不要、読み込んだ曲は保存して後からも再生可）。SoundCloud検索の案内を訂正（Artist Pro＋OAuthが必要なため検索は現在使えません）。"
+  "notes": "v1.11: SKY背景の上の文字を時間帯（太陽の高度）に合わせて読みやすくしました。WRC CountdownにF1カレンダーを追加し「WRC / F1 Calendar」になりました（放送風アニメーションで切替、2027年全24戦、ストアでモジュール更新）。PC Controller（PC版 v1.1）にアップデート確認・自動更新を追加しました（v1.0からの移行だけ手動でEXE置き換えが必要です）。"
 }

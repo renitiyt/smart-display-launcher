@@ -1,11 +1,37 @@
-# Smart Display Launcher v1.10
+# Smart Display Launcher v1.11
 
 低スペックAndroidタブレットをスマートディスプレイにする、キオスク型ホームアプリです。
 他のアプリは開けない前提で、このアプリ内の機能だけを横スクロールで切り替えます。
 
-- パッケージ: `com.sakai.smartdisplay` / versionCode 11 / versionName 1.10
+- パッケージ: `com.sakai.smartdisplay` / versionCode 12 / versionName 1.11
 - 対応: Android 7.0（API 24）以上。横向きタブレット前提、縦向きでも使えます
 - 本体は素のJava＋QR読み取り用ZXing core 3.5.3（Apache License 2.0）。PC側コンパニオンは `PCController.exe`（Go＋WebView2、ソースは `pc-controller/`）
+
+## v1.11の変更点
+
+- **SKY背景の上の文字を読みやすくしました。** 空の色は時間（太陽の高度）で
+  変わるため、昼の青空・夕焼け・夜空それぞれで、パネルの外に直接乗る文字
+  （ホームの時計・日付、各ページの見出しなど）の色を空の明るさに合わせて
+  自動調整し、文字の周りだけに薄いスクリムと影を付けます。全面を暗くする
+  ことはしません。夕方の明暗が切り替わる時間帯でも読めるよう、コントラスト比
+  （本文系4.5以上）を計算して調整し、高度が変わるにつれて追従します。
+- **PC Controller（PC版）にアップデート機能を追加しました（PC版 v1.1）。**
+  管理画面 SETTINGS の UPDATE から「アップデートを確認」→ 新しい版があれば
+  「今すぐアップデート」で、ダウンロード・ハッシュ検証・EXEの置き換え・再起動まで
+  自動で行います。設定ファイル `pc-controller.json` は保持されます。取得先は
+  GitHubの `pc-update.json` と `PCController.exe.b64` で、PC版のバージョンは
+  本体とは別に管理します。**v1.0にはこの機能がないため、v1.1への移行だけは
+  手動でEXEを置き換えてください**（設定ファイルはそのまま使えます）。
+  リリース手順は `pc-controller/README-pc-controller.md` にあります。
+- **WRC CountdownにF1カレンダーを追加し、「WRC / F1 Calendar」になりました**
+  （モジュール v1.2、idは `wrc-countdown` のままなので既存インストールを引き継ぎます）。
+  アプリ右下の WRC / F1 スイッチで切り替えると、WRC画面の上にF1パネルが
+  放送風アニメーション（斜めワイプ＋赤フラッシュ＋左上タグ＋行の順次表示）で
+  重なって現れます。F1画面は斜めストライプの背景にFormula1フォントで、
+  次のグランプリへのカウントダウンと2027年全24戦カレンダー（スプリント表示、
+  開催中／終了済み表示）を表示し、イベントが終わると自動で次へ切り替わります。
+  切替状態は保存され、次回開いたときも復元されます。ホームウィジェットは
+  WRC表示のままで、タップで開いた先で切り替えられます。
 
 ## v1.10の変更点
 
@@ -386,7 +412,7 @@ Openでアプリ内の全画面（Nativeヘッダー＋戻るボタン付き）�
 |---|---|---|
 | Calculator 電卓 | `calculator` | 四則演算・括弧・% |
 | World Clock 世界時計 | `worldclock` | 8都市の現在時刻と東京との時差 |
-| WRC Countdown | `wrc-countdown` | WRC次のイベントまでのカウントダウン（自動切替、ホームウィジェット対応） |
+| WRC / F1 Calendar | `wrc-countdown` | WRC次のイベントまでのカウントダウン＋F1カレンダー（放送風アニメーション切替、自動切替、ホームウィジェット対応） |
 | PC Controller | `pc-controller` | PCのStream Deck・音量（マスター／マイク／アプリ別）・Discord操作（ホームウィジェット対応、PCController.exeとQR接続が必要） |
 | Unit Converter 単位変換 | `unit-converter` | 長さ・重さ・温度・速度・容量・面積の変換 |
 | SoundCloud | `soundcloud` | SoundCloud公式プレイヤーで曲・プレイリスト再生。URL貼り付け・プリセット・お気に入り・リンクQRスキャン再生（保存可）。検索は現在不可（Artist Pro＋OAuthが必要、本体v1.10以降でQR対応） |
