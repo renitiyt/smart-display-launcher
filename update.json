@@ -1,1 +1,7 @@
-{"apkUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/SmartDisplay.apk.b64", "encoding": "base64", "notes": "v1.13: UI背景を少し濃くして読みやすく、タイマー/フォーカスに背景パネル、手書きメモ改善（色・太さ・消しゴム・undo/redo・全消し確認・ページ・筆圧）、動く東京の都市壁紙「TOKYO」を追加、F1ウィジェット/モジュールの背景を指定画像・ロゴを本物に、WRC⇔F1切替に放送風アニメーション。WRC / F1 Calendarモジュールv1.4はストアで更新。", "versionCode": 14, "versionName": "1.13"}
+{
+  "apkUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/SmartDisplay.apk.b64",
+  "encoding": "base64",
+  "notes": "v1.14: ウィジェットはホームで右スワイプした先のウィジェットページへ（左スワイプは通常の次タブ）。ホームの時計の右に天気とカレンダーを表示。ストアUIをApp Store風（ピルタブ・丸い検索バー・セクション・2カラム行リスト・入手/開く/更新ボタン）に。WRC⇔F1切替アニメーションをモジュールと全く同じにしました。",
+  "versionCode": 15,
+  "versionName": "1.14"
+}
