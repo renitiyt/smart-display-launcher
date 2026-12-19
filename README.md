@@ -1,11 +1,35 @@
-# Smart Display Launcher v1.7
+# Smart Display Launcher v1.8
 
 低スペックAndroidタブレットをスマートディスプレイにする、キオスク型ホームアプリです。
 他のアプリは開けない前提で、このアプリ内の機能だけを横スクロールで切り替えます。
 
-- パッケージ: `com.sakai.smartdisplay` / versionCode 8 / versionName 1.7
+- パッケージ: `com.sakai.smartdisplay` / versionCode 9 / versionName 1.8
 - 対応: Android 7.0（API 24）以上。横向きタブレット前提、縦向きでも使えます
 - 本体は素のJava＋QR読み取り用ZXing core 3.5.3（Apache License 2.0）。PC側コンパニオンは `PCController.exe`（Go＋WebView2、ソースは `pc-controller/`）
+
+## v1.8の変更点
+
+- **壁紙「SKY 空」を追加しました。** 天気の場所（端末の現在地が取れればそれ、無ければ
+  選んだ都市／東京）の緯度経度と現在時刻から、太陽と月の方位角・高度角を天文計算し、
+  実際の位置に描きます。昼は青空＋太陽、夕方は夕焼け、夜は星空＋月（月齢どおりの
+  満ち欠け）で、1分ごとにゆっくり更新します。地平線下の天体は出しません。
+  空の明暗に合わせて文字色（ライト／ダーク）も自動で切り替わり、パネルは読みやすさ優先で
+  少し濃いガラスになります。設定 DISPLAY → Wallpaper で選べます（既存の壁紙設定はそのまま）。
+- **テーマカラーを変更できるようになりました。** 設定 DISPLAY → Theme color で
+  Amber（琥珀・既定）/ Sakura（桜）/ Mint（ミント）/ Ocean（海）/ Violet（すみれ）/
+  Mono（モノ）から色見本付きで選べます。アクセント色・グロー・選択状態・充電マーク等に
+  即時反映され、ライト／ダーク両対応です。PC Controllerの設定同期にも含まれ、
+  PC側ソフトのSmartDisplay設定画面でも選べます。モジュールにはCSS変数
+  `--sd-accent` / `--sd-glow` と `SmartDisplay.getThemeColor()`（JSON）で渡ります。
+- **ストアに検索とタブを追加しました。** 検索欄（機能名の英日・説明で部分一致）、
+  ALL（すべて）／NEW（新着順）／ジャンル別（カタログのcategoryから自動生成、日本語ラベル付き）
+  タブで絞り込めます。インストール済み・更新あり表示はそのままです。
+  カタログに `addedAt`（追加日 yyyy-MM-dd）を追加し、新着順に使います
+  （無いエントリは末尾扱いで壊れません）。
+- **WRC CountdownのアイコンがWRCロゴになりました**（ストア一覧・機能一覧・メニュー）。
+  カタログの `iconImage`（data URI）にロゴ画像を持たせ、画像アイコンに対応しました。
+  WRCモジュールはアイコン変更に合わせて v1.1（versionCode 2）に上げています
+  （モジュールHTML自体は変更なし。更新すると新しいアイコンが入ります）。
 
 ## v1.7の変更点
 
@@ -28,7 +52,7 @@
 - **SmartDisplayの設定をPCと同期できます。** PC側が設定プロファイルを保持し、タブレットが
   30秒ごとに確認して、新しい方を採用します（後勝ち）。同期範囲: テーマと切替時刻、
   自動スリープ／点灯時刻、メニューの場所と項目（最大9個）、ホームウィジェット、
-  壁紙プリセット、天気の都市、ニュースカテゴリ、アニメーション。
+  壁紙プリセット（SKY含む）、天気の都市、ニュースカテゴリ、アニメーション、テーマカラー。
   PIN・パスワード・トークン、手書きメモ、壁紙写真は同期しません。設定 → PC CONTROLLER で
   同期ON/OFFと「今すぐ同期」ができます。
 - v1.6のAppleカレンダー修正も含まれます（v1.6は未公開のままv1.7に統合）。
@@ -168,7 +192,7 @@ APPSで開く一覧は他のAndroidアプリではなく、**このアプリ内�
 設定タブは項目別カテゴリの一覧になっています。カテゴリをタップするとその設定画面へ進み、左上の戻るボタン（または端末の戻る）で一覧に戻ります。各カテゴリ行の右側に現在値の要約（テーマ、スリープ時刻など）が出ます。
 
 - HOME & WIDGETS: ホームに表示するウィジェットの表示/非表示と順番（↑↓）。既定は天気＋次の予定
-- DISPLAY & WALLPAPER: **Animations（軽いアニメーションON/OFF）**、**Navigation（Bottom bar / Left menu。下バー表示でも左メニューは常に出ます）**、テーマ Light / Dark / Auto / **Schedule**（Light at / Dark at の時刻で自動切替、深夜またぎ可）、壁紙（Native Mist / Warm Dusk / Dark / Midnight / ギャラリーの写真）、常時点灯、24時間表示、秒表示、無操作で自動スリープ（分、0で無効）
+- DISPLAY & WALLPAPER: **Animations（軽いアニメーションON/OFF）**、**Navigation（Bottom bar / Left menu。下バー表示でも左メニューは常に出ます）**、テーマ Light / Dark / Auto / **Schedule**（Light at / Dark at の時刻で自動切替、深夜またぎ可）、壁紙（SKY 空＝太陽・月の実位置 / Native Mist / Warm Dusk / Dark / Midnight / ギャラリーの写真）、テーマカラー（Amber / Sakura / Mint / Ocean / Violet / Mono）、常時点灯、24時間表示、秒表示、無操作で自動スリープ（分、0で無効）
 - SLEEP & WAKE: **Sleep at**（毎日その時刻に実消灯）/ **Wake at**（毎日その時刻に点灯してホーム表示）のON/OFFと時刻、次回時刻の表示、今すぐスリープ、**画面消灯の許可**（端末管理者／ユーザー補助サービスの状態と有効化）、正確なアラームの許可（通知は使いません）
 - WEATHER & NEWS: 場所（既定は**端末の位置情報**。都市プリセット 東京/大阪/名古屋/札幌/福岡/仙台/京都/那覇、緯度・経度の手入力にも切替可）、ニュースの表示ON/OFF（MENU APPSのNEWS追加／削除と同じ）、**Yahoo!ニュースのカテゴリ**（主要／国内／国際／経済／エンタメ／スポーツ／IT／科学／地域）、自動更新間隔（既定5分）
 - CALENDAR: **Google ON/OFF**（方式: 端末 / iCal URL、カレンダー権限、iCal非公開URL）と**Apple ON/OFF**（Apple ID＋アプリ用パスワード、接続テスト）。両方ONで統合表示
@@ -278,7 +302,9 @@ Openでアプリ内の全画面（Nativeヘッダー＋戻るボタン付き）�
 - モジュール内の外部リンクは開きません（httpsの画像等の読み込みは許可）。
 - JSブリッジは最小限です: `SmartDisplay.getTheme()`（"light"/"dark"）、
   `SmartDisplay.storageGet(key)` / `storageSet(key, value)`（モジュール専用ストレージ）、
+  `SmartDisplay.getThemeColor()`（テーマカラーのJSON）、
   `SmartDisplay.close()`。それ以外の端末機能には触れません。
+  テーマカラーはCSS変数 `--sd-accent` / `--sd-glow` としても注入されます。
   例外として `pc-controller` モジュールにだけ `SmartDisplay.pcConnection()`
   （接続先ホスト／ポート／トークンのJSON文字列、未設定なら空文字）が渡ります。
   他のモジュールには渡りません。pc-controllerモジュールだけ、LAN内PCへのHTTP接続のため
@@ -327,7 +353,8 @@ Openでアプリ内の全画面（Nativeヘッダー＋戻るボタン付き）�
      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/calculator.html.b64",
      "encoding": "base64",
      "icon": "calculator",
-     "category": "Tools"
+     "category": "Tools",
+     "addedAt": "2026-12-19"
    }
    ```
 
@@ -336,6 +363,13 @@ Openでアプリ内の全画面（Nativeヘッダー＋戻るボタン付き）�
      battery lock download refresh check close back chevron play pause pin trash eraser
      undo redo save share standby plus reset bolt pc qr volume mic mic-off discord`。
    - `category` は自由な短い英語（例: Tools / Sports / Life）。
+     ストアのジャンルタブはcategoryから自動生成されます（Tools=ツール、Sports=スポーツ、
+     Life=暮らし、PC、Music=音楽、Games=ゲーム、Health=健康、Study=学習など日本語ラベル付き）。
+   - `addedAt` は**必須**です。追加した日付を `yyyy-MM-dd` で入れてください
+     （ストアのNEW新着タブの並び順に使います。更新時は元の追加日のままでOK）。
+   - `iconImage`（任意）: 画像アイコンを使う場合に `data:image/png;base64,...` 形式で
+     入れます（128〜256px程度、20KB以下目安）。ストア一覧・機能一覧・メニューで
+     線画アイコンの代わりに表示されます。無い場合は `icon` の線画アイコンが使われます。
 3. `./build-modules.sh` を実行します。`github-dist/store/<id>.html.b64`（Base64テキスト）と
    `github-dist/store/catalog.json` が生成されます。
 4. `github-dist/store/` の中身をリポジトリ `renitiyt/smart-display-launcher` の

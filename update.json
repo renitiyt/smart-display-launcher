@@ -1,7 +1,7 @@
 {
-  "versionCode": 8,
-  "versionName": "1.7",
+  "versionCode": 9,
+  "versionName": "1.8",
   "apkUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/SmartDisplay.apk.b64",
   "encoding": "base64",
-  "notes": "v1.7: 充電開始アニメーション＋充電中マーク、全体に軽いアニメーション（設定でOFF可）。Discord Controllerは廃止し、ストア機能「PC Controller」に統合（Stream Deck・音量・Discord操作）。PC管理ソフトPCController.exeを同梱し、接続はPC画面のQR読み取り（トークン方式。旧DiscordWatchのPIN方式は使えません）。SmartDisplay設定のPC同期に対応。v1.6のAppleカレンダー修正も含みます"
+  "notes": "v1.8: 壁紙「SKY 空」を追加（実際の太陽・月の位置と月齢を描画、昼/夕焼け/星空が自動で切り替わり、文字色も追従）。テーマカラー選択（Amber/Sakura/Mint/Ocean/Violet/Mono、PC同期対応）。ストアに検索・NEW新着・ジャンル別タブを追加。WRC CountdownのアイコンがWRCロゴになりました（モジュール更新で反映）。"
 }
