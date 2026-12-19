@@ -327,6 +327,20 @@
       "icon": "plus",
       "category": "Health",
       "addedAt": "2026-12-19"
+    },
+    {
+      "id": "lap-timer",
+      "name": "Lap Timer",
+      "nameJa": "ラップタイマー",
+      "description": "A WRC-style lap timer: total and current lap in large digits, tap LAP each sector to record laps with best, average and gap to best. Your all-time best is saved on the device.",
+      "descriptionJa": "WRC風のラップタイマーです。合計タイムと現在のラップを大きな数字で表示し、周回や区間のたびにLAPをタップすると、ベスト・平均・ベストとの差が分かります。通算ベストは端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/lap-timer.html.b64",
+      "encoding": "base64",
+      "icon": "clock",
+      "category": "Sports",
+      "addedAt": "2026-12-19"
     }
   ]
 }
