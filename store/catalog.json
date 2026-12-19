@@ -271,6 +271,20 @@
       "icon": "focus",
       "category": "Health",
       "addedAt": "2026-12-19"
+    },
+    {
+      "id": "shopping-list",
+      "name": "Shopping List",
+      "nameJa": "買い物リスト",
+      "description": "A shopping list for the kitchen display: add items with quantity and category, tap quick-add staples, and check things off as you buy them. Saved on the device.",
+      "descriptionJa": "数量・分類付きで追加でき、「よく買うもの」のタップ追加、購入済みチェック、残り件数と進捗バーに対応した買い物リストです。同じ品は数量がまとまり、リストは端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/shopping-list.html.b64",
+      "encoding": "base64",
+      "icon": "notes",
+      "category": "Life",
+      "addedAt": "2026-12-19"
     }
   ]
 }
