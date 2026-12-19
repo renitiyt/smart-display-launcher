@@ -341,6 +341,20 @@
       "icon": "clock",
       "category": "Sports",
       "addedAt": "2026-12-19"
+    },
+    {
+      "id": "color-palette",
+      "name": "Color Palette",
+      "nameJa": "色パレット",
+      "description": "Build five-color palettes for videos, thumbnails and design: analogous, complementary, triadic, mono and pastel harmonies from a base hue. Lock colors you like, copy HEX codes, and save up to twelve favorite palettes on the device.",
+      "descriptionJa": "動画・サムネイル・デザイン向けの5色パレット作成です。基準の色相から類似・補色・三色・同系色・パステルの配色を作り、気に入った色は固定、HEXのコピー、お気に入り12件までの保存（端末内）ができます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/color-palette.html.b64",
+      "encoding": "base64",
+      "icon": "grid",
+      "category": "Tools",
+      "addedAt": "2026-12-19"
     }
   ]
 }
