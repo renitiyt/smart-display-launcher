@@ -164,6 +164,19 @@
           }
         ]
       }
+    },
+    {
+      "id": "unit-converter",
+      "name": "Unit Converter",
+      "nameJa": "単位変換",
+      "description": "Convert length, weight, temperature, speed, volume and area. Remembers your last conversion.",
+      "descriptionJa": "長さ・重さ・温度・速度・容量・面積を変換します。km/hとmph、坪とm²にも対応。最後に使った変換を覚えています。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/unit-converter.html.b64",
+      "encoding": "base64",
+      "icon": "refresh",
+      "category": "Tools"
     }
   ]
 }
