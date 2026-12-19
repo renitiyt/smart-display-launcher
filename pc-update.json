@@ -1,0 +1,19 @@
+{
+  "versionCode": 2,
+  "versionName": "1.1",
+  "parts": [
+    "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/pc/PCController.exe.b64.001",
+    "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/pc/PCController.exe.b64.002",
+    "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/pc/PCController.exe.b64.003",
+    "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/pc/PCController.exe.b64.004",
+    "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/pc/PCController.exe.b64.005",
+    "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/pc/PCController.exe.b64.006",
+    "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/pc/PCController.exe.b64.007",
+    "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/pc/PCController.exe.b64.008",
+    "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/pc/PCController.exe.b64.009",
+    "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/pc/PCController.exe.b64.010"
+  ],
+  "encoding": "base64",
+  "sha256": "e0f74ab95c539387bc6a450dc5e00aa15ffd0f70bbd76edb28f119cb9a3ffd45",
+  "notes": "PC Controller v1.1: アップデート確認と自動更新（ダウンロード・ハッシュ検証・置き換え・再起動）を追加しました。設定ファイルは保持されます。"
+}

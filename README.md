@@ -19,7 +19,9 @@
   管理画面 SETTINGS の UPDATE から「アップデートを確認」→ 新しい版があれば
   「今すぐアップデート」で、ダウンロード・ハッシュ検証・EXEの置き換え・再起動まで
   自動で行います。設定ファイル `pc-controller.json` は保持されます。取得先は
-  GitHubの `pc-update.json` と `PCController.exe.b64` で、PC版のバージョンは
+  GitHubの `pc-update.json` と、約1MBごとに分割したEXE
+  （`pc/PCController.exe.b64.001` …、単一ファイルだとpush時に
+  HTTP 413になるため分割配信）で、PC版のバージョンは
   本体とは別に管理します。**v1.0にはこの機能がないため、v1.1への移行だけは
   手動でEXEを置き換えてください**（設定ファイルはそのまま使えます）。
   リリース手順は `pc-controller/README-pc-controller.md` にあります。
