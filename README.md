@@ -1,11 +1,27 @@
-# Smart Display Launcher v1.19
+# Smart Display Launcher v1.20
 
 低スペックAndroidタブレットをスマートディスプレイにする、キオスク型ホームアプリです。
 他のアプリは開けない前提で、このアプリ内の機能だけを横スクロールで切り替えます。
 
-- パッケージ: `com.sakai.smartdisplay` / versionCode 20 / versionName 1.19
+- パッケージ: `com.sakai.smartdisplay` / versionCode 21 / versionName 1.20
 - 対応: Android 7.0（API 24）以上。横向きタブレット前提、縦向きでも使えます
 - 本体は素のJava＋QR読み取り用ZXing core 3.5.3（Apache License 2.0）。PC側コンパニオンは `PCController.exe`（Go＋WebView2、ソースは `pc-controller/`）
+
+## v1.20の変更点
+
+- **サーキット建設ギミックの看板・5ライト・電車レイヤーを直しました。**
+  - スポンサー看板を本物のF1スポンサーにしました（ROLEX、PIRELLI、DHL、
+    aramco、Lenovo、QATAR AIRWAYS、Heineken、aws、MSC、salesforce、
+    FORMULA 1を、それぞれのブランドカラーの帯に文字で表示）。
+    TOKYO／SAKAI GPなどの架空看板はやめました。看板の大きさはv1.19の
+    縮尺のままです。
+  - **5ライトのスタート手順は最初だけ**にしました。サーキット建設後の
+    最初の1回だけ5つの赤ライトが点いて消えたら一斉スタートし、
+    20秒ごとの2回目以降はライトなしで22台が流れてきます。
+  - **電車のレイヤーを直しました。** 観客席・スポンサーボード・
+    ストレートは電車の手前にあり、電車（梁・柱含む）はサーキット
+    構造物の後ろを通ります。建設／解体中も同じ前後関係です。
+- PC Controller（PC版）はv1.2のままです（この版では変更していません）。
 
 ## v1.19の変更点
 
