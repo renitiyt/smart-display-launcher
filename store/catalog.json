@@ -4,12 +4,11 @@
       "id": "calculator",
       "name": "Calculator",
       "nameJa": "電卓",
-      "description": "Simple four-function calculator with percent and parentheses.",
-      "descriptionJa": "四則演算・パーセント・括弧が使えるシンプルな電卓です。",
-      "package": "com.sakai.smartdisplay.addon.calculator",
+      "description": "A simple calculator with parentheses and percent.",
+      "descriptionJa": "四則演算・括弧・%に対応した電卓です。",
       "versionCode": 1,
       "versionName": "1.0",
-      "apkUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/calculator.apk.b64",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/calculator.html.b64",
       "encoding": "base64",
       "icon": "calculator",
       "category": "Tools"
@@ -18,15 +17,153 @@
       "id": "worldclock",
       "name": "World Clock",
       "nameJa": "世界時計",
-      "description": "Current time in major cities around the world.",
-      "descriptionJa": "世界の主要都市の現在時刻を一覧表示します。",
-      "package": "com.sakai.smartdisplay.addon.worldclock",
+      "description": "Current time in eight cities, with the difference from Tokyo.",
+      "descriptionJa": "8都市の現在時刻と東京との時差を表示します。",
       "versionCode": 1,
       "versionName": "1.0",
-      "apkUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/worldclock.apk.b64",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/worldclock.html.b64",
       "encoding": "base64",
       "icon": "globe",
-      "category": "Clock"
+      "category": "Tools"
+    },
+    {
+      "id": "wrc-countdown",
+      "name": "WRC Countdown",
+      "nameJa": "WRCカウントダウン",
+      "description": "Countdown to the next WRC event. Switches to the following event automatically.",
+      "descriptionJa": "WRCの次のイベントまでのカウントダウン。終わると自動で次のイベントへ切り替わります。ホームウィジェットにも追加できます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/wrc-countdown.html.b64",
+      "encoding": "base64",
+      "icon": "flag",
+      "category": "Sports",
+      "widget": {
+        "type": "countdown",
+        "logo": "wrc",
+        "events": [
+          {
+            "name": "Rallye Monte-Carlo",
+            "nameJa": "モンテカルロ",
+            "place": "Monaco & French Alps",
+            "start": "2027-01-21T00:00:00+01:00",
+            "end": "2027-01-24T23:59:59+01:00",
+            "logo": "monte-carlo"
+          },
+          {
+            "name": "Rally Sweden",
+            "nameJa": "スウェーデン",
+            "place": "Sweden",
+            "start": "2027-02-18T00:00:00+01:00",
+            "end": "2027-02-21T23:59:59+01:00",
+            "logo": ""
+          },
+          {
+            "name": "Safari Rally Kenya",
+            "nameJa": "サファリ・ケニア",
+            "place": "Kenya",
+            "start": "2027-03-18T00:00:00+03:00",
+            "end": "2027-03-21T23:59:59+03:00",
+            "logo": ""
+          },
+          {
+            "name": "Croatia Rally",
+            "nameJa": "クロアチア",
+            "place": "Croatia",
+            "start": "2027-04-08T00:00:00+02:00",
+            "end": "2027-04-11T23:59:59+02:00",
+            "logo": ""
+          },
+          {
+            "name": "Rally Islas Canarias",
+            "nameJa": "カナリア諸島",
+            "place": "Gran Canaria, Spain",
+            "start": "2027-05-06T00:00:00+01:00",
+            "end": "2027-05-09T23:59:59+01:00",
+            "logo": ""
+          },
+          {
+            "name": "Rally Japan",
+            "nameJa": "日本",
+            "place": "Japan",
+            "start": "2027-06-03T00:00:00+09:00",
+            "end": "2027-06-06T23:59:59+09:00",
+            "logo": ""
+          },
+          {
+            "name": "Acropolis Rally Greece",
+            "nameJa": "アクロポリス・ギリシャ",
+            "place": "Greece",
+            "start": "2027-06-24T00:00:00+03:00",
+            "end": "2027-06-27T23:59:59+03:00",
+            "logo": ""
+          },
+          {
+            "name": "Rally d'Italia",
+            "nameJa": "イタリア",
+            "place": "Rome, Italy",
+            "start": "2027-07-08T00:00:00+02:00",
+            "end": "2027-07-11T23:59:59+02:00",
+            "logo": ""
+          },
+          {
+            "name": "Rally Estonia",
+            "nameJa": "エストニア",
+            "place": "Estonia",
+            "start": "2027-07-22T00:00:00+03:00",
+            "end": "2027-07-25T23:59:59+03:00",
+            "logo": ""
+          },
+          {
+            "name": "Rally Finland",
+            "nameJa": "フィンランド",
+            "place": "Finland",
+            "start": "2027-07-29T00:00:00+03:00",
+            "end": "2027-08-01T23:59:59+03:00",
+            "logo": ""
+          },
+          {
+            "name": "Rally US",
+            "nameJa": "アメリカ",
+            "place": "Knoxville, USA",
+            "start": "2027-08-26T00:00:00-04:00",
+            "end": "2027-08-29T23:59:59-04:00",
+            "logo": ""
+          },
+          {
+            "name": "Rally Scotland",
+            "nameJa": "スコットランド",
+            "place": "Scotland, UK",
+            "start": "2027-09-30T00:00:00+01:00",
+            "end": "2027-10-03T23:59:59+01:00",
+            "logo": ""
+          },
+          {
+            "name": "Rally del Paraguay",
+            "nameJa": "パラグアイ",
+            "place": "Paraguay",
+            "start": "2027-10-21T00:00:00-03:00",
+            "end": "2027-10-24T23:59:59-03:00",
+            "logo": ""
+          },
+          {
+            "name": "Rally Chile Biobío",
+            "nameJa": "チリ",
+            "place": "Biobío, Chile",
+            "start": "2027-11-04T00:00:00-03:00",
+            "end": "2027-11-07T23:59:59-03:00",
+            "logo": ""
+          },
+          {
+            "name": "Rally Saudi Arabia",
+            "nameJa": "サウジアラビア",
+            "place": "Saudi Arabia",
+            "start": "2027-11-25T00:00:00+03:00",
+            "end": "2027-11-28T23:59:59+03:00",
+            "logo": ""
+          }
+        ]
+      }
     }
   ]
 }
