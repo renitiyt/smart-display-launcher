@@ -285,6 +285,20 @@
       "icon": "notes",
       "category": "Life",
       "addedAt": "2026-12-19"
+    },
+    {
+      "id": "sunrise-sunset",
+      "name": "Sunrise & Sunset",
+      "nameJa": "日の出・日の入り",
+      "description": "Sunrise, sunset, solar noon and day length for eight Japanese cities, with the sun's current position on its arc, civil twilight and golden hour. Step through days; your city is saved.",
+      "descriptionJa": "8都市の日の出・日の入り・南中・昼の長さと、弧の上の今の太陽の位置、薄明とゴールデンアワーを表示します。日付を送って先の日も確認でき、選んだ都市は保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/sunrise-sunset.html.b64",
+      "encoding": "base64",
+      "icon": "weather",
+      "category": "Life",
+      "addedAt": "2026-12-19"
     }
   ]
 }
