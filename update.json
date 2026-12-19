@@ -1,7 +1,7 @@
 {
-  "versionCode": 5,
-  "versionName": "1.4",
+  "versionCode": 6,
+  "versionName": "1.5",
   "apkUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/SmartDisplay.apk.b64",
   "encoding": "base64",
-  "notes": "v1.4: 自動スリープ/点灯で通知を出さない、ストアをアプリ内モジュール方式に（電卓・世界時計・WRCカウントダウン）、STOREは機能一覧からのみ、左メニュー設定、天気の場所表示を地名のみに、ニュース要約＋QRコード、天気/ニュース5分自動更新"
+  "notes": "v1.5: Discord Controllerウィジェット（PCのDiscordをDiscordWatch.exe経由で操作。開く/ミュート切替/長押しで表示同期、設定DISCORDでPCを探す・IP/PIN・接続テスト）、メニュー最大9個（設定MENU APPSでタブ/STORE/DISCORD/モジュールを追加・削除・並び替え）、左メニューをアプリ内の全画面で常時表示、ニュースをYahoo!ニュースに変更（カテゴリ選択可）、Appleカレンダー（iCloud CalDAV、アプリ用パスワード）対応でGoogleと同時統合表示"
 }
