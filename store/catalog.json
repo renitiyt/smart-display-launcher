@@ -299,6 +299,20 @@
       "icon": "weather",
       "category": "Life",
       "addedAt": "2026-12-19"
+    },
+    {
+      "id": "trash-day",
+      "name": "Trash Day",
+      "nameJa": "ゴミ出し曜日",
+      "description": "See today's and tomorrow's garbage collection and the next seven days at a glance. Set weekdays per category (burnable, plastic, bottles/cans, paper, non-burnable, hazardous), including 1st & 3rd week patterns. Saved on the device.",
+      "descriptionJa": "今日・明日の収集と今後7日間を一目で表示します。可燃・プラスチック・瓶缶・紙段ボール・不燃・有害の分類ごとに曜日と「第1・3週」などの頻度を設定でき、設定は端末に保存されます。最初は例の設定なので、自分の地域に合わせて変更してください。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/trash-day.html.b64",
+      "encoding": "base64",
+      "icon": "trash",
+      "category": "Life",
+      "addedAt": "2026-12-19"
     }
   ]
 }
