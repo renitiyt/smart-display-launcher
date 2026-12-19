@@ -369,6 +369,20 @@
       "icon": "calculator",
       "category": "Study",
       "addedAt": "2026-12-19"
+    },
+    {
+      "id": "countdown-board",
+      "name": "Countdown Board",
+      "nameJa": "カウントダウンボード",
+      "description": "Your own countdowns for trips, streams and release days: up to twelve events with a big D-day display, live days/hours/minutes/seconds, pinning, editing and a wait-progress bar. Saved on the device.",
+      "descriptionJa": "旅行・配信・発売日など、自分で決めた大事な日までのカウントダウンです。最大12件を保存し、一番近い予定をD-表示と日・時・分・秒で大きく表示。固定・編集・削除と、追加してからの経過バーに対応します。過ぎた予定はD+で数えます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/countdown-board.html.b64",
+      "encoding": "base64",
+      "icon": "calendar",
+      "category": "Life",
+      "addedAt": "2026-12-20"
     }
   ]
 }
