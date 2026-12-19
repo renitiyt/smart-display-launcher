@@ -1,11 +1,28 @@
-# Smart Display Launcher v1.16
+# Smart Display Launcher v1.17
 
 低スペックAndroidタブレットをスマートディスプレイにする、キオスク型ホームアプリです。
 他のアプリは開けない前提で、このアプリ内の機能だけを横スクロールで切り替えます。
 
-- パッケージ: `com.sakai.smartdisplay` / versionCode 17 / versionName 1.16
+- パッケージ: `com.sakai.smartdisplay` / versionCode 18 / versionName 1.17
 - 対応: Android 7.0（API 24）以上。横向きタブレット前提、縦向きでも使えます
 - 本体は素のJava＋QR読み取り用ZXing core 3.5.3（Apache License 2.0）。PC側コンパニオンは `PCController.exe`（Go＋WebView2、ソースは `pc-controller/`）
+
+## v1.17の変更点
+
+- **ホーム画面の隠しギミック「サーキット建設」を追加しました。**
+  ホーム画面の背景（パネルやボタンの上ではないところ）を連続で4回タップすると、
+  街の車が消えて、たくさんの作業員が急いで集まり、足場とクレーンで
+  サーキットを建設するアニメーションが流れます。完成すると酒井の
+  ドット絵サーキット（`android/assets/circuit/circuit.jpg`）が背景になり、
+  20秒間隔で11チームのF1カー（ポスター画像から切り抜き、
+  `android/assets/circuit/cars/`、生成は `make-circuit-assets.py`）が
+  ランダムにストレートを猛スピードで横切ります。再び4回タップすると
+  作業員が急いで解体して、元の壁紙に戻ります。
+  サーキット表示中も時計・天気・カレンダーなどはそのまま使え、
+  文字色は昼の空基準に切り替わります。状態は保存されず、再起動で
+  通常の壁紙に戻ります。アニメーションOFFのときは建設／解体なしで
+  背景だけが切り替わります。TOKYO以外の壁紙でも発動します。
+- PC Controller（PC版）はv1.2のままです（この版では変更していません）。
 
 ## v1.16の変更点
 
