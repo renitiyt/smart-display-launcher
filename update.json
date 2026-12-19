@@ -1,7 +1,1 @@
-{
-  "apkUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/SmartDisplay.apk.b64",
-  "encoding": "base64",
-  "notes": "v1.15: ホームの時計は元の位置（左上）に戻し、天気とカレンダーは時計の右に表示。SKY / TOKYO壁紙のときだけ、UIと文字の色がその時間の空／街の色（昼は青、夕方は橙、夜は紺）に合わせて自動で変わります（他の壁紙ではテーマカラーのまま）。TOKYO壁紙の車を車らしいデザイン（車体・窓・タイヤ・ライト）にしました。PC Controller（PC版）はv1.2のままです。",
-  "versionCode": 16,
-  "versionName": "1.15"
-}
+{"apkUrl":"https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/SmartDisplay.apk.b64","encoding":"base64","notes":"v1.16: TOKYO壁紙の東京タワーとスカイツリーを、送ってもらったドット絵画像で表示するようにしました（昼はそのまま、夕方は夕焼け色、夜はライトアップらしく色が変わります）。ホームとウィジェットにあった説明文・ヒント文を消してすっきりさせました。PC Controller（PC版）はv1.2のままです。","versionCode":17,"versionName":"1.16"}
