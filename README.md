@@ -1,11 +1,76 @@
-# Smart Display Launcher v1.5
+# Smart Display Launcher v1.7
 
 低スペックAndroidタブレットをスマートディスプレイにする、キオスク型ホームアプリです。
 他のアプリは開けない前提で、このアプリ内の機能だけを横スクロールで切り替えます。
 
-- パッケージ: `com.sakai.smartdisplay` / versionCode 6 / versionName 1.5
+- パッケージ: `com.sakai.smartdisplay` / versionCode 8 / versionName 1.7
 - 対応: Android 7.0（API 24）以上。横向きタブレット前提、縦向きでも使えます
-- 依存ライブラリなし（素のJava）。APK約1.7MB
+- 本体は素のJava＋QR読み取り用ZXing core 3.5.3（Apache License 2.0）。PC側コンパニオンは `PCController.exe`（Go＋WebView2、ソースは `pc-controller/`）
+
+## v1.7の変更点
+
+- **充電したときのアニメーションと専用マークを追加しました。** 充電を始めると、琥珀のリング＋稲妻マーク＋バッテリー%の画面がふわっと出て約3秒で消えます（タップでも閉じます）。充電中はホームの時計付近に「CHARGING 充電中 %」と稲妻マーク（ゆっくり点滅）、左レールのバッテリー%の横にも稲妻マークが出ます。
+- **全体に軽いアニメーションを追加しました。** タブ切替のフェード、ボタン押下の縮小、ウィジェットの順番表示、機能一覧／ストア／モジュール起動時のフェード＋上昇など。設定 DISPLAY → **Animations** でOFFにできます（既定ON）。低スペック端末でも重くならない短い演出だけです。
+- **Discord Controllerを廃止し、「PC Controller」に統合しました（ストア機能＝マイナーアプリ）。**
+  本体のDiscord Controllerウィジェットと設定DISCORDカテゴリは無くなりました。代わりにストア機能
+  **PC Controller**（機能一覧 → STORE からインストール）を入れると、Stream Deckボタン、
+  マスター／マイク／アプリ別音量、PCのDiscordを開く／ミュート切替がタブレットからできます。
+  インストールするとホームウィジェットにも置けます。左メニュー下部のMUTEボタンは残ります。
+- **専用PC管理ソフト「PC Controller」（`PCController.exe`、ZIPに同梱）を作りました。**
+  Nativeデザインで、接続QR表示、Stream Deckボタンの編集、音量（マスター／マイク／アプリ別）、
+  SmartDisplay設定、PC Controller設定（ポート／自動開始／トークン再発行）ができます。
+- **接続はQR読み取りになりました。旧DiscordWatch（PIN方式）は使えません。**
+  PCで `PCController.exe` を起動すると接続用QRが表示されます。タブレットの設定 →
+  **PC CONTROLLER** →「QRを読み取る」でカメラで読み取ると接続できます（カメラ権限が必要です。
+  手入力フォールバックもあります）。認証はトークン（`X-PC-Token`）で、旧PIN・旧ポート8765とは
+  互換がありません。保存されていた旧接続設定はアップデート時に自動で消去され、再接続を促します。
+  ZIPに `DiscordWatch.exe` は同梱されません。
+- **SmartDisplayの設定をPCと同期できます。** PC側が設定プロファイルを保持し、タブレットが
+  30秒ごとに確認して、新しい方を採用します（後勝ち）。同期範囲: テーマと切替時刻、
+  自動スリープ／点灯時刻、メニューの場所と項目（最大9個）、ホームウィジェット、
+  壁紙プリセット、天気の都市、ニュースカテゴリ、アニメーション。
+  PIN・パスワード・トークン、手書きメモ、壁紙写真は同期しません。設定 → PC CONTROLLER で
+  同期ON/OFFと「今すぐ同期」ができます。
+- v1.6のAppleカレンダー修正も含まれます（v1.6は未公開のままv1.7に統合）。
+
+### PC側の手順（PC Controller）
+
+1. ZIP内の `PCController.exe` をPC（Windows）で起動します。接続用QRコードが表示されます。
+   ファイアウォール確認が出たら「プライベートネットワーク」を許可してください。
+   SmartScreen警告が出たら「詳細情報」→「実行」。
+2. タブレットをPCと同じWi-Fiにつなぎます。
+3. タブレットで SETTINGS → PC CONTROLLER →「Scan QR QRを読み取る」を押し、PC画面のQRを映します
+   （初回はカメラ許可が必要です。手入力でもOK。ポート既定8890）。
+4. 機能一覧 → STORE から **PC Controller** をインストールして開くと、Stream Deck・音量・Discord操作ができます。
+   ボタンの編集やSmartDisplay設定はPC側ソフトで行えます。
+
+接続は同じWi-Fi内だけです。**ポート開放はしないでください。**
+タブレットからPCへの通信はLAN内のHTTPで、接続先はプライベート／ローカルIPだけに制限し、
+トークン認証を必須にしています。トークンを再発行すると旧トークンは無効になるので、QRを読み取り直してください。
+ミュート状態はPC側が保持する「想定状態」で、PCのDiscordで直接切り替えると表示がずれることがあります。
+その場合はMUTEボタンの長押しで表示だけ合わせてください。
+
+## v1.6の変更点
+
+- **Appleカレンダー（iCloud CalDAV）の接続方式を直しました。v1.5では実機で必ず失敗する方式でした。**
+  CalDAVは `PROPFIND` / `REPORT` というHTTPメソッドを使いますが、Android標準の
+  `HttpURLConnection` はこの2つを送れず、必ずエラーになります。v1.6ではCalDAV専用の
+  最小HTTPSクライアント（TLSソケット＋HTTP/1.1、SNIとホスト名検証あり）を自前実装し、
+  `PROPFIND` / `REPORT` をそのまま送れるようにしました。接続先は今までどおり
+  `https://*.icloud.com` のみに制限し、リダイレクトもその範囲内だけを手動で追います。
+  アプリ用パスワードがiCloud以外へ送られることはありません。応答は4MB上限で、
+  chunked転送・gzipにも対応します。**iCloud実アカウントでの接続はまだ未検証です**
+  （応答解析とメソッド送信は単体テスト＋モック交換で検証済み）。
+  v1.5でAppleカレンダーがつながらなかった場合は、v1.6で設定 → CALENDAR の
+  「保存して接続テスト」をもう一度試してください。
+- Discordの状態確認（5秒ごと）のたびに下のバーを丸ごと作り直していたのをやめ、
+  選択やメニューが変わったときだけ作り直すようにしました（低スペック端末の負荷対策）。
+- 左メニューからモジュール→ストア／機能一覧／別のモジュールへ直接移動したとき、
+  前のモジュールが裏で動き続けないよう、画面を切り替える時点で確実に終了するようにしました。
+  画面回転やテーマ切替で画面を作り直したあと、ストアが勝手に開き直すこともなくなりました。
+- Yahoo!ニュースのカテゴリを、取得中に切り替えても反映されるようにしました
+  （以前は取得が終わるまで切り替えが捨てられ、旧カテゴリの見出しが新カテゴリ名で
+  表示され続けることがありました）。キャッシュもカテゴリごとに区別します。
 
 ## v1.5の変更点
 
@@ -45,23 +110,7 @@
   これは**このアプリの中だけ**の話で、他のアプリの上に表示するオーバーレイではありません
   （「他のアプリの上に表示」権限は使いません）。
 
-### PC側の手順（Discord Controller）
-
-1. ZIP内の `DiscordWatch.exe` をPC（Windows）で起動します。IPアドレスと6桁PINが表示されます。
-   ファイアウォール確認が出たら「プライベートネットワーク」を許可してください。
-   SmartScreen警告が出たら「詳細情報」→「実行」。古いEXEが残っているとポート競合するので、
-   前の黒い画面は閉じてから起動してください。
-2. タブレットをPCと同じWi-Fiにつなぎます。
-3. タブレットで SETTINGS → DISCORD →「Find PC PCを探す」を押し、PINを入れて
-   「Save & Test 保存して接続テスト」を押します（IP手入力でもOK。ポート既定8765）。
-4. ホームのDiscord Controllerウィジェット（設定 HOME WIDGETS で表示／並び替え）か、
-   左メニューのMUTEボタンで操作します。
-
-接続は同じWi-Fi内だけです。**ポート開放はしないでください。**
-タブレットからPCへの通信はLAN内のHTTPで、接続先はプライベート／ローカルIPだけに制限しています
-（公開IPや外部ホスト名はアプリが拒否します）。ミュート状態はPC側コンパニオンが保持する
-「想定状態」で、PCのDiscordで直接切り替えると表示がずれることがあります。その場合は長押しで
-表示だけ合わせてください。
+（v1.5のDiscordWatch手順はv1.7で廃止されました。上の「PC側の手順（PC Controller）」を見てください。）
 
 ## v1.4の変更点
 
@@ -77,13 +126,13 @@
 ## 機能（タブ）
 
 横スワイプ、下部のバー、左メニュー（常時表示）、左端レールの **APPS** ボタン（機能一覧の格子）で移動します。
-メニューに出る項目は最大9個で、設定 → MENU APPS で選べます（タブ機能／STORE／DISCORD／インストール済みモジュール）。
+メニューに出る項目は最大9個で、設定 → MENU APPS で選べます（タブ機能／STORE／インストール済みモジュール）。
 メニューに入れていないモジュールとSTOREは機能一覧からも開けます。
 APPSで開く一覧は他のAndroidアプリではなく、**このアプリ内の機能一覧**です。
 
 | タブ | 内容 |
 |---|---|
-| HOME 時計（ホーム画面） | 大きな時刻（12/24時間・秒表示切替）、英語＋日本語の日付、下にウィジェット（天気／次の予定／Discord Controller／今日の予定／タイマー／ニュース／バッテリー残量／メモ／日付から選択、順番・表示は設定で変更。横向きは2列に独立して積む方式で、大きさの違うウィジェットでも隙間ができません） |
+| HOME 時計（ホーム画面） | 大きな時刻（12/24時間・秒表示切替）、英語＋日本語の日付、下にウィジェット（天気／次の予定／PC Controller（モジュール）／今日の予定／タイマー／ニュース／バッテリー残量／メモ／日付から選択、順番・表示は設定で変更。横向きは2列に独立して積む方式で、大きさの違うウィジェットでも隙間ができません） |
 | WEATHER 天気 | Open-Meteoの現在・時間ごと・7日予報（天気アイコン付き、時間ごとは固定幅で時刻・アイコン・気温・降水確率が列ごとに揃います） |
 | NEWS ニュース | Yahoo!ニュースの見出し一覧（カテゴリ選択可、時刻付き）。タップで要約＋QRコード表示 |
 | CALENDAR カレンダー | 今日＋今後7日の予定（Google／Apple統合可）。次の予定を琥珀色で強調 |
@@ -93,9 +142,9 @@ APPSで開く一覧は他のAndroidアプリではなく、**このアプリ内�
 
 ## インストール手順
 
-1. `SmartDisplay-v1.5.zip` を解凍し、`SmartDisplay-v1.5.apk` をタブレットに送ります（`DiscordWatch.exe` はPC側で使います）。
+1. `SmartDisplay-v1.7.zip` を解凍し、`SmartDisplay-v1.7.apk` をタブレットに送ります（`PCController.exe` はPC側で使います）。
 2. ファイルを開いてインストールします。「不明なアプリのインストール」の許可を求められたら、このアプリ（またはファイルアプリ）に許可してください。
-3. 起動すると時計画面が表示されます。画面に **v1.5** と表示されていることを確認してください。
+3. 起動すると時計画面が表示されます。画面に **v1.7** と表示されていることを確認してください。
 
 ## ホームアプリ（ランチャー）にする手順
 
@@ -119,14 +168,14 @@ APPSで開く一覧は他のAndroidアプリではなく、**このアプリ内�
 設定タブは項目別カテゴリの一覧になっています。カテゴリをタップするとその設定画面へ進み、左上の戻るボタン（または端末の戻る）で一覧に戻ります。各カテゴリ行の右側に現在値の要約（テーマ、スリープ時刻など）が出ます。
 
 - HOME & WIDGETS: ホームに表示するウィジェットの表示/非表示と順番（↑↓）。既定は天気＋次の予定
-- DISPLAY & WALLPAPER: **Navigation（Bottom bar / Left menu。下バー表示でも左メニューは常に出ます）**、テーマ Light / Dark / Auto / **Schedule**（Light at / Dark at の時刻で自動切替、深夜またぎ可）、壁紙（Native Mist / Warm Dusk / Dark / Midnight / ギャラリーの写真）、常時点灯、24時間表示、秒表示、無操作で自動スリープ（分、0で無効）
+- DISPLAY & WALLPAPER: **Animations（軽いアニメーションON/OFF）**、**Navigation（Bottom bar / Left menu。下バー表示でも左メニューは常に出ます）**、テーマ Light / Dark / Auto / **Schedule**（Light at / Dark at の時刻で自動切替、深夜またぎ可）、壁紙（Native Mist / Warm Dusk / Dark / Midnight / ギャラリーの写真）、常時点灯、24時間表示、秒表示、無操作で自動スリープ（分、0で無効）
 - SLEEP & WAKE: **Sleep at**（毎日その時刻に実消灯）/ **Wake at**（毎日その時刻に点灯してホーム表示）のON/OFFと時刻、次回時刻の表示、今すぐスリープ、**画面消灯の許可**（端末管理者／ユーザー補助サービスの状態と有効化）、正確なアラームの許可（通知は使いません）
 - WEATHER & NEWS: 場所（既定は**端末の位置情報**。都市プリセット 東京/大阪/名古屋/札幌/福岡/仙台/京都/那覇、緯度・経度の手入力にも切替可）、ニュースの表示ON/OFF（MENU APPSのNEWS追加／削除と同じ）、**Yahoo!ニュースのカテゴリ**（主要／国内／国際／経済／エンタメ／スポーツ／IT／科学／地域）、自動更新間隔（既定5分）
 - CALENDAR: **Google ON/OFF**（方式: 端末 / iCal URL、カレンダー権限、iCal非公開URL）と**Apple ON/OFF**（Apple ID＋アプリ用パスワード、接続テスト）。両方ONで統合表示
 - FOCUS & TIMER: 集中・休憩・長い休憩の分数、何回ごとに長い休憩か、通常タイマーの分・秒
 - LOCK & KIOSK: キオスクON/OFF、**Skip lock screen（ロック画面を表示しない）**、デフォルトホーム設定、画面固定の開始/解除、Settings PIN
-- MENU APPS: メニュー項目の追加／削除／並び替え（↑↓）。最大9個で、タブ機能・STORE・DISCORD・インストール済みモジュールから選べます。HOME・FOCUS・SETTINGSは常時表示（9枠中3枠）。即時反映され、下バー・左メニュー・横スクロール・機能一覧に反映されます
-- DISCORD: PC側コンパニオン DiscordWatch.exe への接続（PCを探す／IP・ポート・PIN／接続テスト）。PINは端末内保存のみ
+- MENU APPS: メニュー項目の追加／削除／並び替え（↑↓）。最大9個で、タブ機能・STORE・インストール済みモジュールから選べます。HOME・FOCUS・SETTINGSは常時表示（9枠中3枠）。即時反映され、下バー・左メニュー・横スクロール・機能一覧に反映されます
+- PC CONTROLLER: PC管理ソフト PCController.exe への接続（QR読み取り／IP・ポート・トークン手入力／接続テスト／接続解除）、SmartDisplay設定のPC同期ON/OFFと今すぐ同期。トークンは端末内保存のみ
 - UPDATE: 更新チェックとインストール、ストアのカタログURL変更（下記）
 - ABOUT: バージョンとフォント読み込み状態
 
@@ -174,6 +223,8 @@ Googleアカウントのカレンダーがこの端末に同期されていれ�
 
 パスワードはこの端末の中だけに保存され、iCloud（caldav.icloud.com とその
 リダイレクト先 *.icloud.com）への接続以外には送りません。ログにも出しません。
+接続はCalDAV専用のHTTPSクライアントで行います（Android標準の通信ではCalDAVの
+PROPFIND / REPORT メソッドを送れないため。v1.6で修正）。
 認証に失敗したときは「アプリ用パスワードを確認してください」という案内が出ます。
 
 繰り返し予定は「毎日」「毎週（曜日指定含む）」「毎月（同日／日付指定／第n曜日）」
@@ -188,8 +239,8 @@ Googleアカウントのカレンダーがこの端末に同期されていれ�
 
 | 権限 | 理由 |
 |---|---|
-| インターネット | 天気・ニュース・iCal・アップデートの取得、同じWi-Fi内のPCコンパニオン（DiscordWatch）への接続 |
-| Wi-Fi状態 | 「PCを探す」でブロードキャスト先アドレスを求めるため |
+| インターネット | 天気・ニュース・iCal・アップデートの取得、同じWi-Fi内のPC Controllerへの接続 |
+| カメラ | PC Controllerの接続用QRコードを読み取るためだけに使います（撮影・保存はしません） |
 | カレンダーの読み取り | 端末方式で予定を表示するため（書き込みはしません） |
 | 位置情報（おおよそ/正確） | 天気を端末の現在地で表示するため（既定。設定で都市／緯度・経度に切り替えると使いません） |
 | バイブレーション | タイマー終了の通知 |
@@ -228,6 +279,10 @@ Openでアプリ内の全画面（Nativeヘッダー＋戻るボタン付き）�
 - JSブリッジは最小限です: `SmartDisplay.getTheme()`（"light"/"dark"）、
   `SmartDisplay.storageGet(key)` / `storageSet(key, value)`（モジュール専用ストレージ）、
   `SmartDisplay.close()`。それ以外の端末機能には触れません。
+  例外として `pc-controller` モジュールにだけ `SmartDisplay.pcConnection()`
+  （接続先ホスト／ポート／トークンのJSON文字列、未設定なら空文字）が渡ります。
+  他のモジュールには渡りません。pc-controllerモジュールだけ、LAN内PCへのHTTP接続のため
+  WebViewの混在コンテンツが許可されます。
 - フォントはアプリ側が `@font-face` を注入します。モジュールCSSで
   `'WRCCleanBold'` / `'WRCCleanRoman'` / `'Noto Sans JP'` をそのまま指定できます
   （モジュールにフォントを埋め込む必要はありません）。
@@ -242,6 +297,7 @@ Openでアプリ内の全画面（Nativeヘッダー＋戻るボタン付き）�
 | Calculator 電卓 | `calculator` | 四則演算・括弧・% |
 | World Clock 世界時計 | `worldclock` | 8都市の現在時刻と東京との時差 |
 | WRC Countdown | `wrc-countdown` | WRC次のイベントまでのカウントダウン（自動切替、ホームウィジェット対応） |
+| PC Controller | `pc-controller` | PCのStream Deck・音量（マスター／マイク／アプリ別）・Discord操作（ホームウィジェット対応、PCController.exeとQR接続が必要） |
 
 旧バージョンのアドオンAPK（電卓・世界時計の別アプリ）が端末に入っていても害はありません。
 不要なら端末の設定 → アプリ から削除してください。
@@ -278,7 +334,7 @@ Openでアプリ内の全画面（Nativeヘッダー＋戻るボタン付き）�
    - `icon` はアプリ内蔵の線画アイコン名から選びます:
      `clock weather news calendar focus notes settings store grid calculator globe flag
      battery lock download refresh check close back chevron play pause pin trash eraser
-     undo redo save share standby plus reset`。
+     undo redo save share standby plus reset bolt pc qr volume mic mic-off discord`。
    - `category` は自由な短い英語（例: Tools / Sports / Life）。
 3. `./build-modules.sh` を実行します。`github-dist/store/<id>.html.b64`（Base64テキスト）と
    `github-dist/store/catalog.json` が生成されます。
@@ -288,7 +344,8 @@ Openでアプリ内の全画面（Nativeヘッダー＋戻るボタン付き）�
    Install → Open で開けること、機能一覧にも出ることを確認してください。
 
 ホームウィジェット対応モジュール（任意）: カタログエントリに `widget` を付けると、
-インストール後に設定 HOME WIDGETS に現れます。現在対応しているのはカウントダウン型です。
+インストール後に設定 HOME WIDGETS に現れます。対応しているのはカウントダウン型と
+PC Controller型（`"widget": {"type": "pc-controller"}`、接続状態＋開く／ミュートボタン）です。
 
 ```json
 "widget": {
@@ -308,6 +365,34 @@ Openでアプリ内の全画面（Nativeヘッダー＋戻るボタン付き）�
   イベント名テキストで表示します（無理に画像を作らない）。
 - モジュールHTML側にも同じイベント一覧を持たせ、両方を同期してください
   （WRCモジュールが雛形です）。
+
+
+## PC Controller API仕様（タブレット／モジュール共通）
+
+PC側 `PCController.exe` は既定ポート8890でHTTPサーバーを立てます。
+全APIにヘッダー `X-PC-Token: <トークン>` が必要です（QRペイロード:
+`{"app":"pc-controller","v":1,"name":"PC名","host":"192.168.x.x","port":8890,"token":"..."}`）。
+CORSはモジュールWebViewからの取得に必要な範囲で許可します。接続先はLAN内のみ想定で、
+ポート開放はしないでください。
+
+| メソッド | パス | 内容 |
+|---|---|---|
+| GET | `/api/ping` / `/api/status` | `{ok,app,version,pc,discord:{running,muted,deafened}}` |
+| POST | `/api/discord/mute` | PCのDiscordミュート切替（状態JSONを返す） |
+| POST | `/api/discord/launch-toggle` | Discord起動／前面化／最小化 |
+| POST | `/api/discord/sync-state` | `{muted}` 表示状態だけ同期（キー送信なし） |
+| GET | `/api/deck` | `{ok,buttons:[{id,label,labelJa,icon,color}]}` |
+| POST | `/api/deck/press` | `{id}` ボタン実行（起動／URL／ホットキー／メディア／音量／Discord等） |
+| GET | `/api/audio` | `{ok,master:{volume,muted},mic:{volume,muted},sessions:[{id,name,volume,muted}]}`（volumeは0〜100） |
+| POST | `/api/audio/master` / `/api/audio/mic` | `{volume?,muted?}` 更新後audioを返す |
+| POST | `/api/audio/session` | `{id,volume?,muted?}` アプリ別音量 |
+| GET | `/api/settings/profile` | `{ok,updatedAt,settings}` SmartDisplay設定プロファイル |
+| PUT | `/api/settings/profile` | `{updatedAt,settings}` 後勝ち保存。古い場合は現行を返す |
+
+設定プロファイルのキー: `themeMode`（auto/light/dark/schedule）、`lightAt`/`darkAt`/`sleepAt`/`wakeAt`
+（"HH:MM"、sleep/wakeは空文字でOFF）、`navMode`（bottom/left）、`menuApps`（id配列・最大9）、
+`homeWidgets`（表示するid配列）、`wallpaper`（プリセット名）、`weatherPlace`（都市名）、
+`newsCategory`、`animations`（bool）。秘密情報と端末固有データは含めません。
 
 ## アップデート手順
 
@@ -354,7 +439,7 @@ GitHub連携ではバイナリAPKをそのままpushできないため、APKをB
 
 ## 既知の制限
 
-- 実機での動作確認はまだ行われていません（ビルドと単体テストのみ検証済み）。特にユーザー補助サービス／端末管理者での実消灯、通知なし点灯、位置情報の許可と地名表示、ストアモジュールのインストールとWebView表示、左メニュー表示、ニュース要約＋QRの実スキャン、PC Discord接続、Yahoo!ニュース実取得、Apple iCloud実アカウント接続は実機確認待ちです。表示の崩れや権限まわりで問題が出たら、画面の表示内容を教えてください。
+- 実機での動作確認はまだ行われていません（ビルドと単体テストのみ検証済み）。特にユーザー補助サービス／端末管理者での実消灯、通知なし点灯、位置情報の許可と地名表示、ストアモジュールのインストールとWebView表示、左メニュー表示、ニュース要約＋QRの実スキャン、QR読み取りとPC Controller接続・音量・Stream Deck実行・設定同期、Yahoo!ニュース実取得、Apple iCloud実アカウント接続は実機確認待ちです。表示の崩れや権限まわりで問題が出たら、画面の表示内容を教えてください。
 - ガラス風パネルは半透明＋縁＋影で表現しています（背景ぼかしは低スペック対策のため使っていません）。
 - 天気・ニュース・iCalは取得失敗時に理由を表示し、前回のキャッシュがあればそれを表示します。
 - ニュースの要約は記事ページのog:description／本文冒頭から抽出します。サイトによっては取得できない場合があり、その場合はRSS説明文と失敗理由を表示します。QRコードは端末内生成（自前エンコーダ、単体テストでデコード検証済み）です。
@@ -368,3 +453,4 @@ GitHub連携ではバイナリAPKをそのままpushできないため、APKをB
 - 天気: Open-Meteo（https://open-meteo.com/）
 - ニュース: Yahoo!ニュース トピックスRSS（https://news.yahoo.co.jp/rss/）
 - カレンダー: 端末カレンダー／iCal URL（Google）、iCloud CalDAV（Apple）
+- QR読み取り: ZXing core 3.5.3（Apache License 2.0。ライセンス全文はAPK内 `assets/licenses/zxing-LICENSE.txt`）

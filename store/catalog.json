@@ -177,6 +177,22 @@
       "encoding": "base64",
       "icon": "refresh",
       "category": "Tools"
+    },
+    {
+      "id": "pc-controller",
+      "name": "PC Controller",
+      "nameJa": "PCコントローラー",
+      "description": "Control your PC: Stream Deck buttons, master/mic/app volume, and Discord mute. Pair by scanning the QR code in PCController.exe.",
+      "descriptionJa": "PCのStream Deckボタン、マスター／マイク／アプリ別音量、Discordのミュートを操作します。PCController.exeのQRコードを読み取って接続してください（設定 → PC CONTROLLER）。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/pc-controller.html.b64",
+      "encoding": "base64",
+      "icon": "pc",
+      "category": "PC",
+      "widget": {
+        "type": "pc-controller"
+      }
     }
   ]
 }
