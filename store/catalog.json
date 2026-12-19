@@ -355,6 +355,20 @@
       "icon": "grid",
       "category": "Tools",
       "addedAt": "2026-12-19"
+    },
+    {
+      "id": "mental-math",
+      "name": "Mental Math",
+      "nameJa": "暗算トレーニング",
+      "description": "Ten-question mental arithmetic sessions with an on-screen number pad. Three levels from sums within 20 to 3-digit addition, 2-digit multiplication and exact division, with per-level bests and a lifetime accuracy record.",
+      "descriptionJa": "10問の暗算セッションを数字パッドで答えます。20までの足し算・引き算から、3桁の計算・2桁×1桁・割り算まで3レベル。レベル別ベスト（正解数と時間）と通算の正解率を端末に保存します。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/mental-math.html.b64",
+      "encoding": "base64",
+      "icon": "calculator",
+      "category": "Study",
+      "addedAt": "2026-12-19"
     }
   ]
 }
