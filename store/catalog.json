@@ -313,6 +313,20 @@
       "icon": "trash",
       "category": "Life",
       "addedAt": "2026-12-19"
+    },
+    {
+      "id": "water-intake",
+      "name": "Water Intake",
+      "nameJa": "水分補給",
+      "description": "Tap +100 to +500 ml each time you drink and watch today's total fill toward your goal (1,200-2,500 ml). Shows the last seven days and your goal streak. Saved on the device.",
+      "descriptionJa": "飲むたびに+100〜500mlをタップして、今日の合計と目標（1,200〜2,500ml）までの進み具合を表示します。直近7日間と目標達成の連続日数も分かり、記録は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/water-intake.html.b64",
+      "encoding": "base64",
+      "icon": "plus",
+      "category": "Health",
+      "addedAt": "2026-12-19"
     }
   ]
 }
