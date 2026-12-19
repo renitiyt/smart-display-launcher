@@ -1,0 +1,32 @@
+{
+  "apps": [
+    {
+      "id": "calculator",
+      "name": "Calculator",
+      "nameJa": "電卓",
+      "description": "Simple four-function calculator with percent and parentheses.",
+      "descriptionJa": "四則演算・パーセント・括弧が使えるシンプルな電卓です。",
+      "package": "com.sakai.smartdisplay.addon.calculator",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "apkUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/calculator.apk.b64",
+      "encoding": "base64",
+      "icon": "calculator",
+      "category": "Tools"
+    },
+    {
+      "id": "worldclock",
+      "name": "World Clock",
+      "nameJa": "世界時計",
+      "description": "Current time in major cities around the world.",
+      "descriptionJa": "世界の主要都市の現在時刻を一覧表示します。",
+      "package": "com.sakai.smartdisplay.addon.worldclock",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "apkUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/worldclock.apk.b64",
+      "encoding": "base64",
+      "icon": "globe",
+      "category": "Clock"
+    }
+  ]
+}

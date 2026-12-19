@@ -1,7 +1,7 @@
 {
-  "versionCode": 3,
-  "versionName": "1.2",
+  "versionCode": 4,
+  "versionName": "1.3",
   "apkUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/SmartDisplay.apk.b64",
   "encoding": "base64",
-  "notes": "v1.2: ウィジェット配置の隙間修正、天気/ニュースタブ分割、バッテリー表示を残量のみに、機能一覧を見やすく、Focus/Timer切替、WRCCleanRoman適用修正、設定を項目別カテゴリに"
+  "notes": "v1.3: 自動スリープを実消灯に（端末管理者/ユーザー補助）、機能一覧アイコンの線を細く、天気は端末の位置情報から取得、アプリストア（STOREタブ、電卓・世界時計アドオン）、詰み回避など不具合修正"
 }
