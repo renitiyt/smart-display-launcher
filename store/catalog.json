@@ -495,6 +495,20 @@
       "icon": "notes",
       "category": "Study",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "metronome",
+      "name": "Metronome",
+      "nameJa": "メトロノーム",
+      "description": "A metronome for practice and streaming: 30-240 BPM with slider, presets and tap tempo, 2/4, 3/4, 4/4 and 6/8 beats with an accented first beat, three click sounds and volume. Settings are saved on the device.",
+      "descriptionJa": "練習や配信のテンポ合わせ用メトロノームです。30〜240 BPMをスライダー・プリセット・タップ測定で設定でき、2/4・3/4・4/4・6/8の拍子（1拍目アクセント）、3種類の音と音量に対応。設定は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/metronome.html.b64",
+      "encoding": "base64",
+      "icon": "volume",
+      "category": "Music",
+      "addedAt": "2026-12-20"
     }
   ]
 }
