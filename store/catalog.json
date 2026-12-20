@@ -481,6 +481,20 @@
       "icon": "focus",
       "category": "Health",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "kanji-quiz",
+      "name": "Kanji Quiz",
+      "nameJa": "漢字クイズ",
+      "description": "Ten-question quizzes on how to read Japanese compound words, in three levels from everyday words to tricky ones like 曖昧 and 贅沢. Immediate feedback with a short meaning, streaks, per-level bests and lifetime accuracy saved on the device.",
+      "descriptionJa": "熟語の読み方を4択で答える10問クイズです。日常の言葉から「曖昧」「贅沢」のような難しい読みまで3レベル。答えるたびに意味の解説が出て、連続正解・レベル別ベスト・通算正解率を端末に保存します。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/kanji-quiz.html.b64",
+      "encoding": "base64",
+      "icon": "notes",
+      "category": "Study",
+      "addedAt": "2026-12-20"
     }
   ]
 }
