@@ -565,6 +565,20 @@
       "icon": "standby",
       "category": "Health",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "multi-timer",
+      "name": "Multi Timer",
+      "nameJa": "マルチタイマー",
+      "description": "Run four timers at once for pasta, eggs, tea and laundry. Name each timer, pick a 1-30 minute preset or add a minute anytime; a chime sounds when one finishes, and running timers keep their remaining time when you reopen the app.",
+      "descriptionJa": "4つのタイマーを同時に動かせます。パスタ・ゆで卵・お茶・洗濯など名前を付けて、1〜30分のプリセットや+1分で調整でき、終わると音で知らせます。動いているタイマーは画面を閉じて開き直しても残り時間を引き継ぎ、名前と設定は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/multi-timer.html.b64",
+      "encoding": "base64",
+      "icon": "clock",
+      "category": "Life",
+      "addedAt": "2026-12-20"
     }
   ]
 }
