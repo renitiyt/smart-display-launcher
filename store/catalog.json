@@ -593,6 +593,20 @@
       "icon": "calculator",
       "category": "Life",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "lucky-draw",
+      "name": "Lucky Draw",
+      "nameJa": "くじ引き",
+      "description": "A lucky draw for streams, duty rosters and turn order: add entries, tap DRAW, and watch the names spin to a winner. Number, YES/NO and team presets, an option to remove each winner, and a saved history.",
+      "descriptionJa": "配信の抽選・当番決め・順番決めに使えるくじ引きです。候補を入れてDRAWを押すと名前が回って当選者が決まります。番号・YES/NO・チームのプリセット、当たった候補を外す設定、結果履歴の保存に対応。候補と結果は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/lucky-draw.html.b64",
+      "encoding": "base64",
+      "icon": "refresh",
+      "category": "Games",
+      "addedAt": "2026-12-20"
     }
   ]
 }
