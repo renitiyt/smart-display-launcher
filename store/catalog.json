@@ -607,6 +607,20 @@
       "icon": "refresh",
       "category": "Games",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "on-air-sign",
+      "name": "On Air Sign",
+      "nameJa": "配信中サイン",
+      "description": "A big desk sign for streaming and recording: ON AIR, REC, BREAK, FOCUS and MEETING modes with a glowing lamp, an elapsed timer that keeps running while the module is closed, custom wording, blink and dim options.",
+      "descriptionJa": "配信・録画用の大きな状態サインです。ON AIR・REC・休憩・集中・会議のモードを光るランプ付きで表示し、モジュールを閉じている間も進む経過タイマー、カスタム文言、点滅・減光に対応します。状態は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/on-air-sign.html.b64",
+      "encoding": "base64",
+      "icon": "mic",
+      "category": "Life",
+      "addedAt": "2026-12-20"
     }
   ]
 }
