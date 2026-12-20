@@ -425,6 +425,20 @@
       "icon": "focus",
       "category": "Health",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "money-memo",
+      "name": "Money Memo",
+      "nameJa": "家計メモ",
+      "description": "A quick household money memo: tap an amount and a category (food, daily goods, fun, transport) or income to record it. Shows this month's expense, income and balance, a category breakdown, daily average and recent entries. Saved on the device.",
+      "descriptionJa": "金額と分類（食費・日用品・娯楽・交通など）や収入をタップするだけで記録できる家計メモです。今月の支出・収入・差し引き、分類ごとの内訳、1日あたりの平均、最近の記録（削除可）を表示し、記録は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/money-memo.html.b64",
+      "encoding": "base64",
+      "icon": "calculator",
+      "category": "Life",
+      "addedAt": "2026-12-20"
     }
   ]
 }
