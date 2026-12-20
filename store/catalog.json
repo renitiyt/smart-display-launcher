@@ -467,6 +467,20 @@
       "icon": "refresh",
       "category": "Life",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "weight-log",
+      "name": "Weight Log",
+      "nameJa": "体重記録",
+      "description": "Log your weight with tap steppers (today, yesterday or 2 days ago) and see a 30-day chart, 7-day average, change vs last week and BMI. Saved on the device for up to a year.",
+      "descriptionJa": "体重をタップで合わせて記録します（今日・昨日・2日前までさかのぼれます）。直近30日の推移グラフ、7日平均、先週比、身長からのBMIを表示し、記録は端末に最大365日分保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/weight-log.html.b64",
+      "encoding": "base64",
+      "icon": "focus",
+      "category": "Health",
+      "addedAt": "2026-12-20"
     }
   ]
 }
