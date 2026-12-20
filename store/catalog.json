@@ -551,6 +551,20 @@
       "icon": "check",
       "category": "Life",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "sleep-cycle",
+      "name": "Sleep Cycle",
+      "nameJa": "睡眠サイクル計算",
+      "description": "Work out when to go to bed for your wake-up time, or when to wake up from your bedtime, in whole sleep cycles (3-6 cycles). Adjust the cycle length (80-100 min) and time to fall asleep; settings are saved on the device.",
+      "descriptionJa": "起きたい時刻から何時に布団に入るか、寝る時刻から何時に起きると区切りがいいかを、睡眠サイクル（3〜6サイクル）の倍数で計算します。今から寝る場合の起床時刻も出せます。1サイクルの長さ（80〜100分）と入眠までの時間を調整でき、設定は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/sleep-cycle.html.b64",
+      "encoding": "base64",
+      "icon": "standby",
+      "category": "Health",
+      "addedAt": "2026-12-20"
     }
   ]
 }
