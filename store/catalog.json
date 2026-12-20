@@ -453,6 +453,20 @@
       "icon": "volume",
       "category": "Health",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "meal-roulette",
+      "name": "Meal Roulette",
+      "nameJa": "献立ルーレット",
+      "description": "Spin to pick today's meal from 48 dishes. Filter by category (Japanese, Western, Asian, noodles, light) and cooking time; recently decided meals are excluded. Favorites and history are saved on the device.",
+      "descriptionJa": "48品の中から今日の献立をルーレットで決めます。和食・洋食・中華エスニック・麺類・軽めのジャンルと、15分／30分以内の時間で絞り込め、最近決めた料理は候補から外れます。主な材料とコツ付きで、お気に入りと履歴は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/meal-roulette.html.b64",
+      "encoding": "base64",
+      "icon": "refresh",
+      "category": "Life",
+      "addedAt": "2026-12-20"
     }
   ]
 }
