@@ -523,6 +523,20 @@
       "icon": "lock",
       "category": "Tools",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "timecode-calculator",
+      "name": "Timecode Calculator",
+      "nameJa": "タイムコード計算",
+      "description": "Add and subtract video timecodes at 23.976, 24, 25, 29.97 drop-frame, 30, 50, 59.94 drop-frame and 60 fps. Shows the result timecode, total frames, real duration in seconds, and the same duration at other frame rates. Tap a field and use the on-screen keypad; your settings are saved on the device.",
+      "descriptionJa": "23.976・24・25・29.97ドロップフレーム・30・50・59.94ドロップフレーム・60fpsで、2つのタイムコードを足し引きできます。結果のタイムコード、総フレーム数、実際の長さ（秒）、同じ長さを他のfpsで表した値も表示します。枠をタップして画面の数字キーで入力でき、設定は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/timecode-calculator.html.b64",
+      "encoding": "base64",
+      "icon": "clock",
+      "category": "Tools",
+      "addedAt": "2026-12-20"
     }
   ]
 }
