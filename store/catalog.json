@@ -537,6 +537,20 @@
       "icon": "clock",
       "category": "Tools",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "habit-tracker",
+      "name": "Habit Tracker",
+      "nameJa": "習慣トラッカー",
+      "description": "Check off up to eight daily habits with one tap. Shows the last seven days as tappable dots, each habit's streak, today's progress and your 7-day completion rate. Add or remove habits; everything is saved on the device.",
+      "descriptionJa": "毎日の習慣を最大8件まで、ワンタップでチェックできます。直近7日間は丸をタップして修正でき、習慣ごとの連続日数、今日の進み具合、直近7日の達成率を表示します。習慣の追加・削除に対応し、記録は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/habit-tracker.html.b64",
+      "encoding": "base64",
+      "icon": "check",
+      "category": "Life",
+      "addedAt": "2026-12-20"
     }
   ]
 }
