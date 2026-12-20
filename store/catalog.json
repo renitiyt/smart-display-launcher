@@ -635,6 +635,20 @@
       "icon": "weather",
       "category": "Life",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "bitrate-calculator",
+      "name": "Bitrate Calculator",
+      "nameJa": "ビットレート計算",
+      "description": "For video export and uploads: get the file size from duration and video/audio bitrate, or the bitrate needed to fit a target size. Shows size per hour, upload time at your speed, and how many copies fit in 32 GB. Settings are saved on the device.",
+      "descriptionJa": "動画の書き出し・アップロード向けの計算です。長さと映像・音声ビットレートからファイル容量を、逆に目標容量から必要なビットレートを計算します。1時間あたりの容量、回線速度でのアップロード時間、32GBに入る本数も表示し、設定は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/bitrate-calculator.html.b64",
+      "encoding": "base64",
+      "icon": "play",
+      "category": "Tools",
+      "addedAt": "2026-12-21"
     }
   ]
 }
