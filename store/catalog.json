@@ -397,6 +397,34 @@
       "icon": "notes",
       "category": "Study",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "video-size",
+      "name": "Video Size",
+      "nameJa": "動画容量計算",
+      "description": "Estimate a video file's size from its length and bitrate, with 720p to 4K presets, upload time at your line speed, and how many copies fit on 32GB/128GB/1TB. Reverse mode works out the bitrate to fit a target size. Settings are saved on the device.",
+      "descriptionJa": "動画の長さとビットレートから書き出しファイルの容量を計算します。720p〜4Kの画質プリセット、回線速度でのアップロード時間目安、32GB／128GB／1TBに入る本数に対応。容量から必要なビットレートを逆算するモードもあり、設定は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/video-size.html.b64",
+      "encoding": "base64",
+      "icon": "play",
+      "category": "Tools",
+      "addedAt": "2026-12-20"
+    },
+    {
+      "id": "stretch-timer",
+      "name": "Stretch Timer",
+      "nameJa": "ストレッチタイマー",
+      "description": "Guided stretch routines for neck & shoulders, back & hips, full body and desk reset. Six moves each with a big countdown, switch-side cue halfway through two-sided moves, light/standard/long hold times, optional chime, and a saved session record.",
+      "descriptionJa": "首・肩、背中・腰まわり、全身、手首・目・姿勢の4メニュー、各6つの動きを大きなカウントダウンで案内します。左右がある動きは半分で反対側への合図が出て、軽め・標準・長めの長さ調整、合図の音（任意）、今日と合計の記録保存に対応します。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/stretch-timer.html.b64",
+      "encoding": "base64",
+      "icon": "focus",
+      "category": "Health",
+      "addedAt": "2026-12-20"
     }
   ]
 }
