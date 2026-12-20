@@ -439,6 +439,20 @@
       "icon": "calculator",
       "category": "Life",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "white-noise",
+      "name": "White Noise",
+      "nameJa": "ホワイトノイズ",
+      "description": "Rain, ocean, wind, fan, brown and pink noise generated on the device - no streaming. Volume control, a sleep timer with a gentle fade-out, and a listening record. Settings are saved.",
+      "descriptionJa": "雨・海・風・扇風機・ブラウンノイズ・ピンクノイズを、通信なしで端末の中で作って流します。音量調整、最後の30秒でゆっくり小さくなるスリープタイマー（15〜90分）、聞いた時間の記録に対応し、設定は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/white-noise.html.b64",
+      "encoding": "base64",
+      "icon": "volume",
+      "category": "Health",
+      "addedAt": "2026-12-20"
     }
   ]
 }
