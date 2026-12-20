@@ -509,6 +509,20 @@
       "icon": "volume",
       "category": "Music",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "password-generator",
+      "name": "Password Generator",
+      "nameJa": "パスワード生成",
+      "description": "Generate strong passwords on the device with secure randomness: 8-32 characters, lowercase/uppercase/digits/symbols, an option to drop look-alike characters, five candidates, strength in bits, and one-tap copy. Passwords are never saved or sent; only your settings are kept.",
+      "descriptionJa": "安全な乱数で強いパスワードを端末内だけで生成します。8〜32文字、小文字・大文字・数字・記号の組み合わせ、まぎらわしい文字（l・I・1・O・0など）を除く設定、候補5件、強さのビット表示、ワンタップコピーに対応。パスワード自体は保存も送信もされず、設定だけが端末に残ります。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/password-generator.html.b64",
+      "encoding": "base64",
+      "icon": "lock",
+      "category": "Tools",
+      "addedAt": "2026-12-20"
     }
   ]
 }
