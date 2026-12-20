@@ -621,6 +621,20 @@
       "icon": "mic",
       "category": "Life",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "outfit-guide",
+      "name": "Outfit Guide",
+      "nameJa": "服装アドバイス",
+      "description": "Pick today's temperature, weather, wind and plans, and get a feels-like temperature with what to wear: tops, bottoms, outer layer and items to bring. Your settings are saved on the device.",
+      "descriptionJa": "今日の気温・天気・風・過ごし方を選ぶと、体感温度と服装（上・下・羽織り・持ち物）を提案します。雨の日の傘、雪の日の足元、猛暑の水分補給などの注意も表示。設定は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/outfit-guide.html.b64",
+      "encoding": "base64",
+      "icon": "weather",
+      "category": "Life",
+      "addedAt": "2026-12-20"
     }
   ]
 }
