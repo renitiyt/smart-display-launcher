@@ -705,6 +705,20 @@
       "icon": "grid",
       "category": "Tools",
       "addedAt": "2026-12-21"
+    },
+    {
+      "id": "rally-pace",
+      "name": "Rally Pace",
+      "nameJa": "ラリーペース計算",
+      "description": "WRC-style stage pace calculator: from stage distance and target time, get the required average speed, pace per kilometre and even-pace split times. Also predicts the time at a given average speed and shows the gap to your actual time. Inputs are saved on the device.",
+      "descriptionJa": "WRC風のステージペース計算です。ステージ距離と目標タイムから必要な平均速度・1kmあたりのペース・区間スプリット（25/50/75/100%）を求め、平均速度からの予想タイムと実タイムとの差も表示します。入力は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/rally-pace.html.b64",
+      "encoding": "base64",
+      "icon": "flag",
+      "category": "Sports",
+      "addedAt": "2026-12-21"
     }
   ]
 }
