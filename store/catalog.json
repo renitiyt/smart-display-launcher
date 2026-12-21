@@ -691,6 +691,20 @@
       "icon": "pin",
       "category": "Life",
       "addedAt": "2026-12-21"
+    },
+    {
+      "id": "aspect-ratio",
+      "name": "Aspect Ratio",
+      "nameJa": "アスペクト比計算",
+      "description": "Work out the aspect ratio of any width x height for video, streaming and thumbnails: presets (16:9, 9:16, 1:1, 4:5, 21:9, cinema), scale to a new width or height, and fit/fill sizes for a box with the crop percentage. Inputs are saved on the device.",
+      "descriptionJa": "動画・配信・サムネイルの横×縦からアスペクト比を計算します。16:9・9:16・1:1・4:5・21:9・シネマのプリセット、比率を保った拡大・縮小、枠に収める／埋めるサイズと切り取り量の表示、偶数丸めに対応。入力は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/aspect-ratio.html.b64",
+      "encoding": "base64",
+      "icon": "grid",
+      "category": "Tools",
+      "addedAt": "2026-12-21"
     }
   ]
 }
