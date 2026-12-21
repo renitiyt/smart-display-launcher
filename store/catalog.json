@@ -649,6 +649,48 @@
       "icon": "play",
       "category": "Tools",
       "addedAt": "2026-12-21"
+    },
+    {
+      "id": "date-calculator",
+      "name": "Date Calculator",
+      "nameJa": "日数計算",
+      "description": "Count the days between two dates (with weeks, calendar breakdown, weekdays and weekends), or find the date a given number of days after or before a base date. Settings are saved on the device.",
+      "descriptionJa": "2つの日付の間の日数を、週数・暦の内訳・平日（月〜金）と土日の日数つきで計算します。「今日から100日後」「30日前」の日付も分かり、設定は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/date-calculator.html.b64",
+      "encoding": "base64",
+      "icon": "calendar",
+      "category": "Tools",
+      "addedAt": "2026-12-21"
+    },
+    {
+      "id": "text-counter",
+      "name": "Text Counter",
+      "nameJa": "文字数カウント",
+      "description": "Count characters, lines, words and bytes as you type or paste, with reading and speaking time estimates for scripts. Checks X post (280 weighted), YouTube title (100) and description (5,000) limits. Your text is saved on the device.",
+      "descriptionJa": "入力・貼り付けした文章の文字数（空白あり／なし）・行数・単語数・バイト数をその場で数え、黙読と読み上げ（原稿用）の目安時間も表示します。X投稿（全角=2で280まで）・YouTubeタイトル100字・概要欄5,000字の上限チェック付き。文章は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/text-counter.html.b64",
+      "encoding": "base64",
+      "icon": "notes",
+      "category": "Tools",
+      "addedAt": "2026-12-21"
+    },
+    {
+      "id": "message-board",
+      "name": "Message Board",
+      "nameJa": "伝言板",
+      "description": "Leave a message in large, room-readable type: tap a preset (\"Dinner is ready\", \"I'm heading out\") or write your own, pick a board color and text size, and tap the board to fill the screen. The current message and recent history are saved on the device.",
+      "descriptionJa": "家族への伝言を、離れた場所からでも読める大きな文字で表示します。「ごはんできたよ」などの定型文タップや自由入力、表示色（琥珀・紺・オレンジなど）と文字サイズの変更、タップで画面いっぱい表示に対応。表示中の伝言と最近8件の履歴は端末に保存されます。",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/store/message-board.html.b64",
+      "encoding": "base64",
+      "icon": "pin",
+      "category": "Life",
+      "addedAt": "2026-12-21"
     }
   ]
 }
