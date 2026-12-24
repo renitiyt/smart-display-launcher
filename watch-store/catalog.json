@@ -1,0 +1,52 @@
+{
+  "apps": [
+    {
+      "addedAt": "2026-12-24",
+      "category": "Health",
+      "color": "#0A84FF",
+      "description": "Tap to log 250ml at a time toward a 2000ml daily goal. Resets each day.",
+      "descriptionJa": "タップで250mlずつ記録して、1日2000mlの目標を目指します。日付が変わるとリセットされます。",
+      "encoding": "base64",
+      "glyph": "💧",
+      "icon": "water",
+      "id": "water-tracker",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/watch-store/water-tracker.html.b64",
+      "name": "Water Tracker",
+      "nameJa": "水分補給",
+      "versionCode": 1,
+      "versionName": "1.0"
+    },
+    {
+      "addedAt": "2026-12-24",
+      "category": "Tools",
+      "color": "#FFD60A",
+      "description": "Split a bill by head count, rounded up to the nearest 100 yen, with the remainder shown.",
+      "descriptionJa": "合計金額と人数から1人あたりを計算します。100円単位切り上げと端数も表示します。",
+      "encoding": "base64",
+      "glyph": "🧾",
+      "icon": "bill",
+      "id": "split-bill",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/watch-store/split-bill.html.b64",
+      "name": "Split Bill",
+      "nameJa": "割り勘",
+      "versionCode": 1,
+      "versionName": "1.0"
+    },
+    {
+      "addedAt": "2026-12-24",
+      "category": "Games",
+      "color": "#FF453A",
+      "description": "Five start lights go out — tap as fast as you can. Measures reaction time in ms and saves your best.",
+      "descriptionJa": "5つのスタートライトが消えたらすぐタップ。反応速度（ms）とフライングを判定し、ベストを保存します。",
+      "encoding": "base64",
+      "glyph": "🏎",
+      "icon": "lights",
+      "id": "reaction-lights",
+      "moduleUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/watch-store/reaction-lights.html.b64",
+      "name": "F1 Reaction Test",
+      "nameJa": "F1反応テスト",
+      "versionCode": 1,
+      "versionName": "1.0"
+    }
+  ]
+}

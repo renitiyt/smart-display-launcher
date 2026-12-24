@@ -1,0 +1,7 @@
+{
+  "versionCode": 4,
+  "versionName": "1.3",
+  "apkUrl": "https://raw.githubusercontent.com/renitiyt/smart-display-launcher/main/watch/WatchLauncher.apk.b64",
+  "encoding": "base64",
+  "notes": "v1.3: アプリストア「ストア」を追加しました。アプリ一覧の青いストアから、時計に便利なアプリ（水分補給・割り勘・F1反応テストなど）を入手でき、入手したアプリはアプリ一覧に並びます。新しいアプリは随時追加されます。あわせてアプリ内アップデートの配布先を実際に公開されているリポジトリへ移し、アップデート確認が使えるようになりました。"
+}
